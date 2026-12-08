@@ -1,0 +1,60 @@
+/* Every color, font, size, corner and space the app uses. Dark mode can give these new values later. */
+:root {
+  --sea: #06d6a0;
+  --sea-tint: #daf9f1;
+  --sea-ink: #037658;
+  --marigold: #ffc145;
+  --marigold-tint: #fff6e3;
+  --marigold-ink: #8c6a26;
+  --coral: #f78c6b;
+  --coral-tint: #feeee9;
+  --coral-ink: #a15b46;
+  --cerulean: #118ab2;
+  --cerulean-tint: #dbedf3;
+  --cerulean-ink: #0e6e8e;
+  --raspberry: #ef476f;
+  --raspberry-tint: #fde3e9;
+  --raspberry-ink: #b33553;
+  --midnight: #073b4c;
+  --midnight-tint: #e1e8ea;
+  --lost: #8fa7ae;
+  --lost-tint: #e6ebed;
+  --lost-ink: #456c79;
+  --mist: #cdd8db;
+  --muted: #456c79;
+  --page: #f0f4f5;
+  --panel: #ffffff;
+  --line: #e6ebed;
+  --hover: #f5f8f9;
+  --tick-ring: #8fa7ae;
+
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-body: 14px;
+  --text-field: 16px;
+  --text-panel: 20px;
+  --text-page: 28px;
+  --text-figure: 32px;
+
+  --radius-panel: 20px;
+  --radius-card: 12px;
+  --radius-control: 8px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --row-height: 44px;
+  --shadow-soft: 0 1px 2px rgba(7, 59, 76, 0.04);
+  --shadow-lifted: 0 0 0 2px var(--cerulean), 0 12px 28px rgba(7, 59, 76, 0.16);
+  --shadow-float: 0 16px 40px rgba(7, 59, 76, 0.18);
+}

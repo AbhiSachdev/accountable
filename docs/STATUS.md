@@ -1,7 +1,29 @@
-The project has not yet started.
+## How to run
+
+You need Node 24 or later, uv and Google Chrome. The first install needs an internet connection; after that the app works offline.
+
+- `npm install`, once. uv sets up Python by itself the first time a command uses it.
+- `npm run dev` starts the backend on port 8000 and the app on port 5173, and opens the dashboard in the browser. A new database is filled with sample data.
+- `npm test` runs the backend, frontend and browser tests, and fails if any test fails. It uses its own database and ports, so it never touches your data.
+- `npm run seed` empties the database and fills it with fresh sample data.
+
+The data lives in `data/accountable.db`. Set `ACCOUNTABLE_DB` to use another file.
+
+## Progress
+
 
 - 2026-11-23: `docs/intent.md` agreed. Nothing built yet.
 - 2026-11-23: `docs/spec.md` written, with the choices it makes listed at the top for review. Nothing built yet.
 - 2026-11-23: Three mockups of the dashboard and pipeline in `docs/mockups/`, each with screenshots. None chosen yet.
 - 2026-12-02: The five open choices at the top of `docs/spec.md` agreed, all as recommended.
 - 2026-12-02: Mockup chosen: B's dashboard with C's pipeline, joined in `docs/mockups/chosen.html` with screenshots, and recorded in `docs/spec.md`. Nothing built yet.
+- 2026-12-07: `docs/plan.md` written: files that change, eight phases of work, risks, and the tests that prove it. Nothing built yet.
+- 2026-12-07: Build phase 1 done: the skeleton runs, with the sidebar and five empty pages, and `npm test` runs pytest, Vitest and Playwright.
+- 2026-12-07: Build phase 2 done: the four tables, the stage, position and delete rules, the timelines, and every API request except the dashboard, with 49 backend tests.
+- 2026-12-07: Build phase 3 done: dashboard figures, the sample data, the start-up fill and `npm run seed`, with 75 backend tests.
+- 2026-12-07: Build phase 4 done: the Organizations, Contacts and Deals tables, with search, sort, add, edit and delete, the status chips and late deals. 75 backend, 27 frontend and 12 browser tests pass.
+- 2026-12-07: Build phase 5 done: the organization, contact and deal pages, logging activities, and timelines with tick, edit and delete. 75 backend, 39 frontend and 18 browser tests pass.
+- 2026-12-07: Build phase 6 done: the pipeline board, with drag and keyboard moves that show at once and undo with a message if the save fails, column totals, Late tags and Add deal per column. 75 backend, 49 frontend and 27 browser tests pass.
+- 2026-12-07: Build phase 7 done: the dashboard, with the greeting, follow-ups you can tick, expected revenue, revenue won, win rate, the two charts, the funnel and recent activity. 75 backend, 55 frontend and 35 browser tests pass.
+- 2026-12-07: Build phase 8 done: look tests (screenshots, fonts, no outside requests), every screen checked at 1440, 1280 and 1024. 75 backend, 55 frontend and 38 browser tests pass. Left to do by hand: the walkthrough under Proof in `docs/plan.md`.
+- 2026-12-07: Final review fixes: saves commit before the reply, a new activity gets the time it's saved, failed saves each show a message and put back what's saved, and a message says when data can't be loaded. 76 backend, 56 frontend and 45 browser tests pass. Six small issues are noted for later, and the by-hand walkthrough is still to do.

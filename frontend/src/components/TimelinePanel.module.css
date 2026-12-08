@@ -1,0 +1,10 @@
+.log {
+  margin: var(--space-4) 0 var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--page);
+}
+
+.log textarea {
+  height: 72px;
+}

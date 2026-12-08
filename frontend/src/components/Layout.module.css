@@ -1,0 +1,72 @@
+.screen {
+  display: flex;
+  min-height: 100vh;
+  padding: var(--space-4) 0 0 var(--space-4);
+}
+
+.side {
+  position: sticky;
+  top: var(--space-4);
+  width: 232px;
+  flex: none;
+  align-self: flex-start;
+  height: calc(100vh - 2 * var(--space-4));
+  background: var(--panel);
+  border-radius: var(--radius-panel);
+  padding: var(--space-6) 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 28px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.mark {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mark i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 42px;
+  padding: 0 var(--space-3);
+  border-radius: 10px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.nav a:hover {
+  background: var(--page);
+}
+
+.nav a.on {
+  background: var(--sea-tint);
+  color: var(--sea-ink);
+  font-weight: 600;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-6) var(--space-10) 48px;
+}

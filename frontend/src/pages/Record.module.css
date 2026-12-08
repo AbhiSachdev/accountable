@@ -1,0 +1,128 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (max-width: 1279px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--space-3) var(--space-4);
+  margin: var(--space-4) 0 0;
+}
+
+.details dt {
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.notes {
+  white-space: pre-line;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.figure {
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--page);
+}
+
+.figureLabel {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.figureValue {
+  margin-top: 4px;
+  font: 600 var(--text-panel) / 1.2 var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.items {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--row-height);
+  border-top: 1px solid var(--line);
+}
+
+.item:first-child {
+  border-top: 0;
+}
+
+.itemName {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.itemMeta {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.none {
+  margin-top: var(--space-3);
+  color: var(--muted);
+}
+
+.late {
+  color: var(--raspberry-ink);
+  font-weight: 600;
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  text-align: center;
+}
