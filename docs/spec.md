@@ -4,13 +4,13 @@ This spec turns `docs/intent.md` into requirements and a design that can be buil
 
 ## Choices made
 
-### These need your call
+### Agreed
 
-1. **Stage colors.** The four open stages follow the brand's order: New is Sea Green, Qualified Marigold, Proposal Coral and Negotiation Cerulean. Won is Midnight and Lost is a muted grey. Raspberry is kept for things that need attention, such as late deals and overdue follow-ups. The other option is Won in Sea Green, which reads as success but repeats New's color. Recommended: Won in Midnight, so no two stages share a color.
+1. **Stage colors.** The four open stages follow the brand's order: New is Sea Green, Qualified Marigold, Proposal Coral and Negotiation Cerulean. Won is Midnight and Lost is a muted grey. Raspberry is kept for things that need attention, such as late deals and overdue follow-ups. Won is Midnight rather than Sea Green, so no two stages share a color.
 2. **The one command.** `npm run dev` starts everything. The first time, Node and uv need to be installed and `npm install` run once. From then on it's one command.
 3. **The funnel.** Each stage's bar shows the value of the deals at that stage or a later one, counting open deals and deals won in the last 12 months. Lost deals are left out, because the app doesn't record how far they got before they were lost.
 4. **Won and Lost columns.** They show every deal ever won or lost. After a year or two of use they'll get long and may need a time limit.
-5. **White text on Raspberry and Cerulean.** The brand pairs them, but the contrast (3.6 and 4.0) is below the usual 4.5 for text of button size. The options are to fill those buttons with a darker shade of the color (`#B33553` and `#0E6E8E`), which passes but bends the brand a little, or to keep the brand colors and accept the lower contrast. Recommended: the darker shade, which looks almost the same and is easier to read. Either way, small tags use a light tint of the color with a darker shade of it for the text.
+5. **White text on Raspberry and Cerulean.** The brand pairs them, but the contrast (3.6 and 4.0) is below the usual 4.5 for text of button size. Those buttons are filled with a darker shade of the color (`#B33553` and `#0E6E8E`), which passes and looks almost the same. Small tags use a light tint of the color with a darker shade of it for the text.
 
 ### Business rules
 
@@ -277,7 +277,16 @@ Each timeline entry shows:
 
 ## Look and feel
 
-The brand guidelines come first. The three mockups in the next step will choose the overall look within these rules.
+The brand guidelines come first. Within them, the app follows the chosen mockup.
+
+### Chosen mockup
+
+`docs/mockups/chosen.html`, with screenshots in `chosen-dashboard.png` and `chosen-pipeline.png`. It joins two of the three mockups, because the dashboard of one and the pipeline of another were preferred:
+
+- **Dashboard and sidebar from mockup B, Today first.** A white sidebar floats on the page. The dashboard leads with the follow-ups, overdue beside the next 7 days, with expected revenue, revenue won and win rate to their right. Below them sit the two charts for the last 12 months, the funnel drawn as a funnel, and recent activity in two columns.
+- **Pipeline from mockup C, Instrument panel.** A Midnight panel at the top holds the title, open value, expected revenue, the Add deal button and a strip of the open stages sized by value. Below it, each open column shows its total, expected value and share of the pipeline, and its cards show the probability, close date and contact. Won and Lost are narrower columns of small cards.
+- Every page uses B's sidebar, so the pipeline has it too, in place of C's narrow rail. On a late card, the Late tag stands in for the calendar icon, so the card fits the narrower column.
+- The ticked follow-up on the dashboard and the picked-up card on the pipeline each show a single moment. Once ticked, a follow-up leaves the dashboard, as rule 18 says.
 
 ### Fonts
 
