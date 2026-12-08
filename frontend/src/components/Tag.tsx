@@ -4,9 +4,11 @@ import { stageOf, statusOf } from '../lib/stages'
 import type { Stage, Status } from '../lib/types'
 import styles from './Tag.module.css'
 
-export default function Tag({ tint, ink, children }: { tint: string; ink: string; children: ReactNode }) {
+type TagProps = { tint: string; ink: string; className?: string; children: ReactNode }
+
+export default function Tag({ tint, ink, className = '', children }: TagProps) {
   return (
-    <span className={styles.tag} style={{ background: tint, color: ink }}>
+    <span className={`${styles.tag} ${className}`} style={{ background: tint, color: ink }}>
       {children}
     </span>
   )
@@ -30,9 +32,9 @@ export function StatusTag({ status }: { status: Status }) {
   )
 }
 
-export function LateTag() {
+export function LateTag({ className }: { className?: string }) {
   return (
-    <Tag tint="var(--raspberry-tint)" ink="var(--raspberry-ink)">
+    <Tag tint="var(--raspberry-tint)" ink="var(--raspberry-ink)" className={className}>
       Late
     </Tag>
   )

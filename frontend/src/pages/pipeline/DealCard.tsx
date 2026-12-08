@@ -39,7 +39,7 @@ export function CardBody({ deal, today }: Props) {
           {!late && <CalendarDays size={13} aria-hidden="true" />}
           {shortDate(deal.close_date)}
         </span>
-        {late && <LateTag />}
+        {late && <LateTag className={styles.lateTag} />}
         {deal.contact_name && (
           <span className={styles.avatar} title={deal.contact_name}>
             <span aria-hidden="true">{initials(deal.contact_name)}</span>

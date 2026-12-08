@@ -161,7 +161,7 @@ export default function Pipeline() {
   const active = dragged && byId.get(dragged.id)
 
   return (
-    <>
+    <div className={styles.page}>
       <BoardHeader
         open={figures.open}
         values={Object.fromEntries(KEYS.map((stage) => [stage, figures.columns[stage].value])) as Record<Stage, number>}
@@ -217,6 +217,6 @@ export default function Pipeline() {
           />
         )}
       </FormDialog>
-    </>
+    </div>
   )
 }
