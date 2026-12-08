@@ -23,6 +23,19 @@ function tip(figure: (m: Month) => string) {
   }
 }
 
+// Four lines from $0 with a round step, such as $40K, as in the mockup.
+function revenueTicks(top: number) {
+  if (top === 0) return undefined
+  const unit = 10 ** Math.floor(Math.log10(top / 3))
+  const step = Math.ceil(top / 3 / unit) * unit
+  return [0, step, 2 * step, 3 * step]
+}
+
+// On a point scale the usual highlight has no width, so draw one around the bar.
+function BarCursor({ x = 0, y = 0, height = 0 }: { x?: number; y?: number; height?: number }) {
+  return <rect x={x - 20} y={y} width={40} height={height} fill="var(--hover)" />
+}
+
 const RevenueTip = tip((m) => `${money(m.revenue)} won`)
 const CountTip = tip((m) => `${count(m.count, 'deal')} won`)
 
@@ -31,6 +44,7 @@ export default function WonCharts({ months }: { months: Month[] }) {
   const won = months.reduce((sum, m) => sum + m.count, 0)
   const peak = months.reduce((a, b) => (b.revenue > a.revenue ? b : a))
   const last = months[months.length - 1]
+  const ticks = revenueTicks(peak.revenue)
 
   return (
     <section className={`panel ${styles.year}`} aria-labelledby="year-title">
@@ -54,8 +68,8 @@ export default function WonCharts({ months }: { months: Month[] }) {
             </linearGradient>
           </defs>
           <CartesianGrid vertical={false} stroke="var(--line)" />
-          <XAxis dataKey="month" tickFormatter={monthShort} tick={tick} tickLine={false} axisLine={false} interval={0} />
-          <YAxis tickFormatter={(v: number) => (v === 0 ? '$0' : moneyShort(v))} tick={tick} tickLine={false} axisLine={false} width={52} tickCount={4} />
+          <XAxis dataKey="month" tickFormatter={monthShort} tick={tick} tickLine={false} axisLine={false} interval={0} tickMargin={8} />
+          <YAxis tickFormatter={(v: number) => (v === 0 ? '$0' : moneyShort(v))} tick={tick} tickLine={false} axisLine={false} width={52} ticks={ticks} domain={[0, ticks?.[3] ?? 'auto']} />
           <Tooltip content={RevenueTip} cursor={{ stroke: 'var(--mist)' }} />
           <Area type="linear" dataKey="revenue" stroke="var(--sea)" strokeWidth={2.5} fill="url(#revenue-fill)" activeDot={{ r: 4.5, fill: 'var(--sea)', stroke: 'var(--panel)', strokeWidth: 2 }} />
           {peak.revenue > 0 && (
@@ -81,9 +95,9 @@ export default function WonCharts({ months }: { months: Month[] }) {
         <BarChart responsive style={{ width: '100%', height: 170 }} data={months} margin={{ top: 10, right: 24, left: 0, bottom: 0 }}>
           <CartesianGrid vertical={false} stroke="var(--line)" />
           {/* A point scale puts each bar on its month's point in the line chart above. */}
-          <XAxis dataKey="month" scale="point" tickFormatter={monthShort} tick={tick} tickLine={false} axisLine={false} interval={0} />
+          <XAxis dataKey="month" scale="point" tickFormatter={monthShort} tick={tick} tickLine={false} axisLine={false} interval={0} tickMargin={8} />
           <YAxis domain={[0, 'dataMax + 1']} allowDecimals={false} tick={tick} tickLine={false} axisLine={false} width={52} tickMargin={14} />
-          <Tooltip content={CountTip} cursor={{ fill: 'var(--hover)' }} />
+          <Tooltip content={CountTip} cursor={<BarCursor />} />
           <Bar dataKey="count" fill="var(--marigold)" radius={[4, 4, 0, 0]} barSize={22} />
         </BarChart>
       </div>
