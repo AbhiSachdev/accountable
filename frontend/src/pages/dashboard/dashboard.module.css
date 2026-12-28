@@ -156,7 +156,9 @@
 }
 
 .tile:hover {
-  box-shadow: 0 0 0 1px var(--mist), var(--shadow-soft);
+  box-shadow:
+    0 0 0 1px var(--mist),
+    var(--shadow-soft);
 }
 
 .tileTitle {

@@ -19,7 +19,9 @@ function due(day: string, today: string) {
 }
 
 export function on(entry: Activity) {
-  return entry.deal ? { to: `/deals/${entry.deal.id}`, name: entry.deal.name } : { to: `/contacts/${entry.contact!.id}`, name: entry.contact!.name }
+  return entry.deal
+    ? { to: `/deals/${entry.deal.id}`, name: entry.deal.name }
+    : { to: `/contacts/${entry.contact!.id}`, name: entry.contact!.name }
 }
 
 // A ticked follow-up keeps its place, ticked, until it has faded out, even once the saved list has dropped it.
@@ -59,7 +61,11 @@ export default function FollowUps({ overdue, upcoming, today, onTick }: Props) {
               const link = on(entry)
               const when = due(entry.follow_up_date!, today)
               return (
-                <li key={entry.id} className={`${styles.followUp} ${ticked ? styles.leaving : ''}`} onAnimationEnd={() => gone(key, entry.id)}>
+                <li
+                  key={entry.id}
+                  className={`${styles.followUp} ${ticked ? styles.leaving : ''}`}
+                  onAnimationEnd={() => gone(key, entry.id)}
+                >
                   <Tick done={ticked} onClick={() => !ticked && tick(key, entry, index)} />
                   <div>
                     <p className={styles.what}>{entry.description}</p>

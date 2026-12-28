@@ -1,14 +1,70 @@
 import type { Stage, Status } from './types'
 
-type StageInfo = { key: Stage; label: string; probability: number; color: string; tint: string; ink: string; on: string }
+type StageInfo = {
+  key: Stage
+  label: string
+  probability: number
+  color: string
+  tint: string
+  ink: string
+  on: string
+}
 
 export const STAGES: StageInfo[] = [
-  { key: 'new', label: 'New', probability: 10, color: 'var(--sea)', tint: 'var(--sea-tint)', ink: 'var(--sea-ink)', on: 'var(--midnight)' },
-  { key: 'qualified', label: 'Qualified', probability: 25, color: 'var(--marigold)', tint: 'var(--marigold-tint)', ink: 'var(--marigold-ink)', on: 'var(--midnight)' },
-  { key: 'proposal', label: 'Proposal', probability: 50, color: 'var(--coral)', tint: 'var(--coral-tint)', ink: 'var(--coral-ink)', on: 'var(--midnight)' },
-  { key: 'negotiation', label: 'Negotiation', probability: 75, color: 'var(--cerulean)', tint: 'var(--cerulean-tint)', ink: 'var(--cerulean-ink)', on: '#ffffff' },
-  { key: 'won', label: 'Won', probability: 100, color: 'var(--midnight)', tint: 'var(--midnight-tint)', ink: 'var(--midnight)', on: '#ffffff' },
-  { key: 'lost', label: 'Lost', probability: 0, color: 'var(--lost)', tint: 'var(--lost-tint)', ink: 'var(--lost-ink)', on: 'var(--midnight)' },
+  {
+    key: 'new',
+    label: 'New',
+    probability: 10,
+    color: 'var(--sea)',
+    tint: 'var(--sea-tint)',
+    ink: 'var(--sea-ink)',
+    on: 'var(--midnight)',
+  },
+  {
+    key: 'qualified',
+    label: 'Qualified',
+    probability: 25,
+    color: 'var(--marigold)',
+    tint: 'var(--marigold-tint)',
+    ink: 'var(--marigold-ink)',
+    on: 'var(--midnight)',
+  },
+  {
+    key: 'proposal',
+    label: 'Proposal',
+    probability: 50,
+    color: 'var(--coral)',
+    tint: 'var(--coral-tint)',
+    ink: 'var(--coral-ink)',
+    on: 'var(--midnight)',
+  },
+  {
+    key: 'negotiation',
+    label: 'Negotiation',
+    probability: 75,
+    color: 'var(--cerulean)',
+    tint: 'var(--cerulean-tint)',
+    ink: 'var(--cerulean-ink)',
+    on: '#ffffff',
+  },
+  {
+    key: 'won',
+    label: 'Won',
+    probability: 100,
+    color: 'var(--midnight)',
+    tint: 'var(--midnight-tint)',
+    ink: 'var(--midnight)',
+    on: '#ffffff',
+  },
+  {
+    key: 'lost',
+    label: 'Lost',
+    probability: 0,
+    color: 'var(--lost)',
+    tint: 'var(--lost-tint)',
+    ink: 'var(--lost-ink)',
+    on: 'var(--midnight)',
+  },
 ]
 
 export const OPEN_STAGES: Stage[] = ['new', 'qualified', 'proposal', 'negotiation']

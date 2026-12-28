@@ -6,7 +6,7 @@ from pydantic import BaseModel, model_validator
 
 from backend.activities import queries
 from backend.db import Conn
-from backend.fields import RequiredText
+from backend.fields import UNSET, RequiredText
 
 router = APIRouter(prefix="/activities", tags=["activities"])
 
@@ -30,11 +30,11 @@ class ActivityIn(BaseModel):
 
 
 class ActivityPatch(BaseModel):
-    type: Kind = None
-    description: RequiredText = None
-    occurred_at: datetime = None
+    type: Kind = UNSET
+    description: RequiredText = UNSET
+    occurred_at: datetime = UNSET
     follow_up_date: date | None = None
-    done: bool = None
+    done: bool = UNSET
 
 
 @router.post("", status_code=201)

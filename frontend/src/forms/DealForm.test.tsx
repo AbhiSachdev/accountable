@@ -58,6 +58,32 @@ describe('DealForm', () => {
     expect(onSave).not.toHaveBeenCalled()
   })
 
+  it.each([
+    ['Name', ' ', 'Enter a name'],
+    ['Value ($)', '', 'Enter a whole number of dollars'],
+    ['Value ($)', '-5', 'Enter a whole number of dollars'],
+    ['Value ($)', '10.5', 'Enter a whole number of dollars'],
+    ['Probability (%)', '101', 'Enter a number from 0 to 100'],
+    ['Close date', '', 'Choose a close date'],
+  ])('says what is wrong when %s is "%s"', async (label, text, message) => {
+    const onSave = setup({ name: 'Big deal', organization_id: 1, value: 5000 })
+    await userEvent.clear(screen.getByLabelText(label))
+    if (text) await userEvent.type(screen.getByLabelText(label), text)
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+    expect(screen.getByLabelText(label)).toHaveAccessibleDescription(message)
+    expect(onSave).not.toHaveBeenCalled()
+  })
+
+  it('keeps a probability set by hand, and sends a new one', async () => {
+    const onSave = setup({ name: 'Big deal', organization_id: 1, stage: 'qualified', value: 5000, probability: 40 })
+    const probability = screen.getByLabelText('Probability (%)')
+    expect(probability).toHaveValue(40)
+    await userEvent.clear(probability)
+    await userEvent.type(probability, '35')
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+    expect(onSave.mock.calls[0][0].probability).toBe(35)
+  })
+
   it('lists the organization’s contacts first, then everyone else, then no main contact', async () => {
     setup()
     await userEvent.selectOptions(screen.getByLabelText('Organization'), '2')

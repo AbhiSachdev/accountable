@@ -39,7 +39,11 @@ export default function BoardHeader({ open, values, onAdd }: Props) {
         {OPEN_STAGES.filter((stage) => values[stage] > 0).map((stage) => {
           const info = stageOf(stage)
           return (
-            <div key={stage} className={styles.segment} style={{ flex: values[stage], background: info.color, color: info.on }}>
+            <div
+              key={stage}
+              className={styles.segment}
+              style={{ flex: values[stage], background: info.color, color: info.on }}
+            >
               <span className={styles.segmentName}>{info.label}</span>
               <span className={styles.segmentShare}>{Math.round((100 * values[stage]) / open.value)}%</span>
             </div>

@@ -1,4 +1,5 @@
 import { test as base, expect, type APIRequestContext, type Page } from '@playwright/test'
+import type { Ref } from '../frontend/src/lib/types'
 
 export const API = 'http://127.0.0.1:8100/api'
 
@@ -11,13 +12,13 @@ type Fixtures = {
 export class Api {
   constructor(private request: APIRequestContext) {}
 
-  async get<T = any>(path: string): Promise<T> {
+  async get<T>(path: string): Promise<T> {
     const reply = await this.request.get(`${API}${path}`)
     expect(reply.ok(), `GET ${path}`).toBeTruthy()
     return reply.json()
   }
 
-  async post<T = any>(path: string, body: object): Promise<T> {
+  async post<T = Ref>(path: string, body: object): Promise<T> {
     const reply = await this.request.post(`${API}${path}`, { data: body })
     expect(reply.ok(), `POST ${path}: ${await reply.text()}`).toBeTruthy()
     return reply.json()

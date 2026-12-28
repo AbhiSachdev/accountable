@@ -11,7 +11,10 @@ export function useMessage() {
 
 export function MessagesProvider({ children }: { children: ReactNode }) {
   const [messages, setMessages] = useState<{ id: number; text: string }[]>([])
-  const show = useCallback((text: string) => setMessages((list) => [...list, { id: Date.now() + Math.random(), text }]), [])
+  const show = useCallback(
+    (text: string) => setMessages((list) => [...list, { id: Date.now() + Math.random(), text }]),
+    [],
+  )
   const close = (id: number) => setMessages((list) => list.filter((m) => m.id !== id))
 
   return (

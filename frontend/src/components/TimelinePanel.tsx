@@ -37,7 +37,9 @@ export default function TimelinePanel({ kind, id, showOn, logOn }: Props) {
             key={logged}
             submitLabel="Log activity"
             saving={add.isPending}
-            onSave={(values) => add.mutate({ ...values, ...logOn }, { onSuccess: () => setLogged((n) => n + 1), onError: failed })}
+            onSave={(values) =>
+              add.mutate({ ...values, ...logOn }, { onSuccess: () => setLogged((n) => n + 1), onError: failed })
+            }
           />
         </div>
       )}
@@ -58,7 +60,9 @@ export default function TimelinePanel({ kind, id, showOn, logOn }: Props) {
             submitLabel="Save"
             saving={edit.isPending}
             onCancel={() => setEditing(null)}
-            onSave={(values) => edit.mutate({ id: editing.id, ...values }, { onSuccess: () => setEditing(null), onError: failed })}
+            onSave={(values) =>
+              edit.mutate({ id: editing.id, ...values }, { onSuccess: () => setEditing(null), onError: failed })
+            }
           />
         )}
       </FormDialog>

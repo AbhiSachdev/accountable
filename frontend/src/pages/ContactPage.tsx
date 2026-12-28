@@ -27,7 +27,8 @@ export default function ContactPage() {
   const [dialog, setDialog] = useState<'edit' | 'delete' | null>(null)
   usePageTitle(data?.name ?? 'Contact')
 
-  if ((error as ApiError | null)?.status === 404) return <NotFound what="contact" back="/contacts" backLabel="contacts" />
+  if ((error as ApiError | null)?.status === 404)
+    return <NotFound what="contact" back="/contacts" backLabel="contacts" />
   if (!data) return null
 
   const close = () => setDialog(null)
@@ -35,7 +36,11 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHeader title={data.name} line={line} actions={<EditDelete onEdit={() => setDialog('edit')} onDelete={() => setDialog('delete')} />} />
+      <PageHeader
+        title={data.name}
+        line={line}
+        actions={<EditDelete onEdit={() => setDialog('edit')} onDelete={() => setDialog('delete')} />}
+      />
       <div className={styles.grid}>
         <div className={styles.side}>
           <section className="panel" aria-label="Details">
@@ -100,7 +105,12 @@ export default function ContactPage() {
           initial={data}
           saving={edit.isPending}
           onCancel={close}
-          onSave={(values) => edit.mutate({ id, ...values }, { onSuccess: close, onError: () => show("Couldn't save the contact. Try again.") })}
+          onSave={(values) =>
+            edit.mutate(
+              { id, ...values },
+              { onSuccess: close, onError: () => show("Couldn't save the contact. Try again.") },
+            )
+          }
         />
       </FormDialog>
       {dialog === 'delete' && (

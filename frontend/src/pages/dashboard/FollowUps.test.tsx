@@ -7,13 +7,44 @@ import FollowUps from './FollowUps'
 
 const base = { type: 'note' as const, occurred_at: '2026-11-01T09:00:00', done: false, contact: null, deal: null }
 const overdue: Activity[] = [
-  { ...base, id: 1, description: 'Check in after the demo', follow_up_date: '2026-11-16', contact: { id: 7, name: 'Marcus Bell' } },
-  { ...base, id: 2, description: 'Chase the order form', follow_up_date: '2026-11-22', deal: { id: 4, name: 'Classroom licenses' }, contact: { id: 9, name: 'Ben Carter' } },
+  {
+    ...base,
+    id: 1,
+    description: 'Check in after the demo',
+    follow_up_date: '2026-11-16',
+    contact: { id: 7, name: 'Marcus Bell' },
+  },
+  {
+    ...base,
+    id: 2,
+    description: 'Chase the order form',
+    follow_up_date: '2026-11-22',
+    deal: { id: 4, name: 'Classroom licenses' },
+    contact: { id: 9, name: 'Ben Carter' },
+  },
 ]
 const upcoming: Activity[] = [
-  { ...base, id: 3, description: 'Prepare the demo', follow_up_date: '2026-11-23', deal: { id: 5, name: 'District-wide rollout' } },
-  { ...base, id: 4, description: 'Email the case study', follow_up_date: '2026-11-24', contact: { id: 8, name: 'Priya Nair' } },
-  { ...base, id: 5, description: 'Send the contract draft', follow_up_date: '2026-11-27', deal: { id: 6, name: 'Plant floor dashboards' } },
+  {
+    ...base,
+    id: 3,
+    description: 'Prepare the demo',
+    follow_up_date: '2026-11-23',
+    deal: { id: 5, name: 'District-wide rollout' },
+  },
+  {
+    ...base,
+    id: 4,
+    description: 'Email the case study',
+    follow_up_date: '2026-11-24',
+    contact: { id: 8, name: 'Priya Nair' },
+  },
+  {
+    ...base,
+    id: 5,
+    description: 'Send the contract draft',
+    follow_up_date: '2026-11-27',
+    deal: { id: 6, name: 'Plant floor dashboards' },
+  },
 ]
 
 function setup(lists = { overdue, upcoming }) {
@@ -64,10 +95,14 @@ describe('FollowUps', () => {
 
   it('keeps a ticked follow-up in its place until it has faded, even once the list drops it', async () => {
     const onTick = vi.fn()
-    const { rerender } = renderInApp(<FollowUps overdue={overdue} upcoming={upcoming} today="2026-11-23" onTick={onTick} />)
+    const { rerender } = renderInApp(
+      <FollowUps overdue={overdue} upcoming={upcoming} today="2026-11-23" onTick={onTick} />,
+    )
     await userEvent.click(within(item('Email the case study')).getByRole('checkbox'))
     rerender(<FollowUps overdue={overdue} upcoming={[upcoming[0], upcoming[2]]} today="2026-11-23" onTick={onTick} />)
-    const texts = within(list('Next 7 days')).getAllByRole('listitem').map((li) => li.textContent)
+    const texts = within(list('Next 7 days'))
+      .getAllByRole('listitem')
+      .map((li) => li.textContent)
     expect(texts[1]).toContain('Email the case study')
   })
 })

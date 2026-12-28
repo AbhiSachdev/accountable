@@ -18,7 +18,9 @@ const LOAD_FAILED = "Couldn't load the data. Check the app is running, then try 
 
 test('when a list can’t be loaded, one message says so', async ({ page, allowConsoleError }) => {
   allowConsoleError(/status of 500/)
-  await page.route('**/api/{dashboard,organizations,contacts}', (route) => route.fulfill({ status: 500, json: { detail: 'boom' } }))
+  await page.route('**/api/{dashboard,organizations,contacts}', (route) =>
+    route.fulfill({ status: 500, json: { detail: 'boom' } }),
+  )
   await page.goto('/')
   await expect(page.getByRole('region', { name: /Messages/ }).getByText(LOAD_FAILED)).toHaveCount(1)
 })

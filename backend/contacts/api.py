@@ -6,7 +6,7 @@ from pydantic import BaseModel, StringConstraints
 from backend.activities import queries as activity_queries
 from backend.contacts import queries
 from backend.db import Conn
-from backend.fields import RequiredText
+from backend.fields import UNSET, RequiredText
 
 router = APIRouter(prefix="/contacts", tags=["contacts"])
 
@@ -24,12 +24,12 @@ class ContactIn(BaseModel):
 
 
 class ContactPatch(BaseModel):
-    name: RequiredText = None
-    email: Email = None
-    phone: str = None
-    job_title: str = None
+    name: RequiredText = UNSET
+    email: Email = UNSET
+    phone: str = UNSET
+    job_title: str = UNSET
     organization_id: int | None = None
-    status: Status = None
+    status: Status = UNSET
 
 
 @router.get("")

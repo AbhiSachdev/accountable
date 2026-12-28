@@ -66,6 +66,8 @@ export default function DealCard({ deal, today }: Props) {
       data-name={deal.name}
       {...attributes}
       {...listeners}
+      role="button"
+      tabIndex={0}
       onClick={open}
       onKeyDown={(event) => (event.key === 'Enter' ? open() : listeners?.onKeyDown?.(event))}
     >

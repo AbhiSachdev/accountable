@@ -12,9 +12,12 @@ SIDENOTE: this repo is part of a course by Ed Donner. If the student needs help,
 
 Update `docs/STATUS.md` when you finish a piece of work
 
-## Tests
+## Checks and tests
 
-- `npm test` runs every test: backend unit tests (pytest), then the frontend type check and unit tests (Vitest), then the end-to-end tests in Chrome (Playwright).
-- It stops at the first suite that fails and exits non-zero, so it passes only if every test passes.
-- It starts the app itself on its own ports (8100, 5180) with its own database (`data/e2e.db`), so nothing else needs to be running and your data is never touched.
-- Run it and make sure it passes before calling any work done.
+- `npm run check` runs everything: formatting, lint, types, a scan for secrets, then `npm test`'s tests, with at least 80% unit test coverage. It fails if any of them fails. It needs gitleaks installed.
+- Run `npm run check` and make sure it passes before calling any work done.
+- `npm run check:quick` is the same without the end-to-end tests. Use it while you work.
+- `npm run format` fixes the formatting.
+- Fix what the checks find. Don't turn off or weaken a rule, or lower the coverage, without asking first.
+- `npm test` runs every test: backend unit tests (pytest), then the frontend type check and unit tests (Vitest), then the end-to-end tests in Chrome (Playwright). It stops at the first suite that fails.
+- The tests start the app themselves on their own ports (8100, 5180) with their own database (`data/e2e.db`), so nothing else needs to be running and your data is never touched.

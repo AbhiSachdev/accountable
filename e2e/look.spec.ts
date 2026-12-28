@@ -1,6 +1,15 @@
 import { expect, test } from './fixtures'
 
-const SCREENS = ['/', '/organizations', '/organizations/1', '/contacts', '/contacts/1', '/deals', '/deals/1', '/pipeline']
+const SCREENS = [
+  '/',
+  '/organizations',
+  '/organizations/1',
+  '/contacts',
+  '/contacts/1',
+  '/deals',
+  '/deals/1',
+  '/pipeline',
+]
 
 test('saves screenshots of the dashboard and the pipeline for comparison with the chosen mockup', async ({ page }) => {
   await page.goto('/')
@@ -26,7 +35,8 @@ test('no request goes anywhere but this computer', async ({ page }) => {
   const outside: string[] = []
   page.on('request', (request) => {
     const url = new URL(request.url())
-    if (url.protocol.startsWith('http') && !['localhost', '127.0.0.1'].includes(url.hostname)) outside.push(request.url())
+    if (url.protocol.startsWith('http') && !['localhost', '127.0.0.1'].includes(url.hostname))
+      outside.push(request.url())
   })
   for (const screen of SCREENS) {
     await page.goto(screen)

@@ -5,7 +5,12 @@ import formStyles from '../forms/Form.module.css'
 import type { Activity } from '../lib/types'
 import styles from './ActivityForm.module.css'
 
-export type ActivityValues = { type: 'note' | 'call' | 'email'; description: string; occurred_at: string; follow_up_date: string | null }
+export type ActivityValues = {
+  type: 'note' | 'call' | 'email'
+  description: string
+  occurred_at: string
+  follow_up_date: string | null
+}
 
 type Props = {
   initial?: Activity
@@ -56,7 +61,13 @@ export default function ActivityForm({ initial, submitLabel, onSave, onCancel, s
       <div className={styles.types} role="radiogroup" aria-label="Type">
         {TYPES.map((t) => (
           <label key={t.key} className={styles.type}>
-            <input type="radio" name="type" value={t.key} checked={values.type === t.key} onChange={() => set({ type: t.key })} />
+            <input
+              type="radio"
+              name="type"
+              value={t.key}
+              checked={values.type === t.key}
+              onChange={() => set({ type: t.key })}
+            />
             {t.label}
           </label>
         ))}
@@ -73,10 +84,20 @@ export default function ActivityForm({ initial, submitLabel, onSave, onCancel, s
         )}
       </Field>
       <Field label="When">
-        {(id) => <input id={id} type="datetime-local" required value={values.when} onChange={(e) => set({ when: e.target.value })} />}
+        {(id) => (
+          <input
+            id={id}
+            type="datetime-local"
+            required
+            value={values.when}
+            onChange={(e) => set({ when: e.target.value })}
+          />
+        )}
       </Field>
       <Field label="Follow-up date">
-        {(id) => <input id={id} type="date" value={values.followUp} onChange={(e) => set({ followUp: e.target.value })} />}
+        {(id) => (
+          <input id={id} type="date" value={values.followUp} onChange={(e) => set({ followUp: e.target.value })} />
+        )}
       </Field>
       <div className={formStyles.actions}>
         {onCancel && (

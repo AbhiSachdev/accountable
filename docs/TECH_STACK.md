@@ -13,6 +13,8 @@ Commands are npm scripts in a `package.json` at the repo root, with `frontend/` 
 
 - `npm run dev` starts the backend and the frontend together
 - `npm test` runs all the tests and fails if any test fails
+- `npm run check` runs every check and all the tests, and fails if any fails. `npm run check:quick` leaves out the end-to-end tests
+- `npm run format` fixes the formatting
 - `npm run seed` resets the database to the sample data
 
 `docs/STATUS.md` says how to run the app. `README.md` is the course's own guide, so leave it as it is.
@@ -24,3 +26,10 @@ Testing will cover:
 3. End-to-end tests of the whole app in a browser, in `e2e/`, using Playwright Test (`@playwright/test`) with the installed Google Chrome. They start the app themselves, so `npm test` needs nothing else running.
 
 The tests use a database of their own, so running them never changes your data.
+
+The checks are:
+
+1. Prettier and ESLint for the frontend and the end-to-end tests. ESLint needs TypeScript 6 until typescript-eslint supports 7, so the root `package.json` has 6 for ESLint only, and `frontend/` has 7
+2. ruff and ty for the backend
+3. gitleaks for secrets, in the files and in git's history. A git-ignored `.env` is allowed, a committed one isn't
+4. Unit test coverage of at least 80%, for the backend and the frontend separately

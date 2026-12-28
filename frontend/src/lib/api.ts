@@ -14,7 +14,10 @@ async function request<T>(method: string, path: string, body?: object): Promise<
     body: body ? JSON.stringify(body) : undefined,
   })
   if (!reply.ok) {
-    const detail = await reply.json().then((data) => data.detail, () => reply.statusText)
+    const detail = await reply.json().then(
+      (data) => data.detail,
+      () => reply.statusText,
+    )
     throw new ApiError(reply.status, detail)
   }
   return reply.status === 204 ? (undefined as T) : reply.json()

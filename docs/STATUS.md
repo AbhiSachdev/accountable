@@ -1,10 +1,11 @@
 ## How to run
 
-You need Node 24 or later, uv and Google Chrome. The first install needs an internet connection; after that the app works offline.
+You need Node 24 or later, uv and Google Chrome, and gitleaks for `npm run check`. The first install needs an internet connection; after that the app works offline.
 
 - `npm install`, once. uv sets up Python by itself the first time a command uses it.
 - `npm run dev` starts the backend on port 8000 and the app on port 5173, and opens the dashboard in the browser. A new database is filled with sample data.
 - `npm test` runs the backend, frontend and browser tests, and fails if any test fails. It uses its own database and ports, so it never touches your data.
+- `npm run check` runs formatting, lint, types, the scan for secrets and all the tests. `npm run check:quick` leaves out the browser tests, and `npm run format` fixes the formatting.
 - `npm run seed` empties the database and fills it with fresh sample data.
 
 The data lives in `data/accountable.db`. Set `ACCOUNTABLE_DB` to use another file.
@@ -31,3 +32,4 @@ The data lives in `data/accountable.db`. Set `ACCOUNTABLE_DB` to use another fil
 - 2026-12-07: Dashboard and pipeline compared with `docs/mockups/chosen.html` in Chrome at 1440 wide, and fixed to match: font sizes and spacing of the follow-ups, money tiles, funnel and recent activity; chart sizes, round $40K steps, and the bar and line charts now share each month's position; the board's side padding, Won and Lost column widths and the card Late tag. The pipeline still fits 1280 without scrolling. 76 backend, 56 frontend and 45 browser tests pass.
 - 2026-12-28: Docs reorganized for future changes. `docs/spec.md` now describes the whole product as it stands and is read first. The MVP's `intent.md` and `plan.md` moved to `docs/changes/mvp/`, and each new change gets its own folder in `docs/changes/`. No code changed.
 - 2026-12-28: Coding standards added in `docs/STANDARDS.md`. `AGENTS.md` points to them and `docs/REVIEW.md` checks changes against them. No code changed.
+- 2026-12-28: `npm run check`, `npm run check:quick` and `npm run format` added. All the code is formatted, and everything the checks found is fixed with no rule turned off or weakened. Unit test coverage is now 98% for both the backend and the frontend. 97 backend, 227 frontend and 45 browser tests pass. The app behaves the same, except that Edit activity now opens on its first field, not its Close button.

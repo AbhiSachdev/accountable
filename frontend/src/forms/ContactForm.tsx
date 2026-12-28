@@ -46,16 +46,33 @@ export default function ContactForm({ organizations, initial, onSave, onCancel, 
     <form className={styles.form} onSubmit={submit} noValidate>
       <Field label="Name" error={errors.name}>
         {(id, describedBy) => (
-          <input id={id} value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!errors.name} aria-describedby={describedBy} autoFocus />
+          <input
+            id={id}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            aria-invalid={!!errors.name}
+            aria-describedby={describedBy}
+          />
         )}
       </Field>
-      <Field label="Job title">{(id) => <input id={id} value={jobTitle} onChange={(e) => setJobTitle(e.target.value)} />}</Field>
+      <Field label="Job title">
+        {(id) => <input id={id} value={jobTitle} onChange={(e) => setJobTitle(e.target.value)} />}
+      </Field>
       <Field label="Email" error={errors.email}>
         {(id, describedBy) => (
-          <input id={id} type="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!errors.email} aria-describedby={describedBy} />
+          <input
+            id={id}
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={!!errors.email}
+            aria-describedby={describedBy}
+          />
         )}
       </Field>
-      <Field label="Phone">{(id) => <input id={id} type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />}</Field>
+      <Field label="Phone">
+        {(id) => <input id={id} type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />}
+      </Field>
       <Field label="Organization">
         {(id) => (
           <select id={id} value={organizationId} onChange={(e) => setOrganizationId(e.target.value)}>

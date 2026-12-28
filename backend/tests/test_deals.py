@@ -1,3 +1,4 @@
+import pytest
 from conftest import NOW, TODAY
 
 
@@ -21,6 +22,35 @@ def test_organization_is_required(client):
     reply = client.post("/api/deals", json={"name": "X", "stage": "new", "value": 1, "close_date": "2027-01-01"})
     assert reply.status_code == 422
     assert reply.json()["detail"] == "organization_id: this field is required"
+
+
+def test_new_deal_refuses_null_probability(client, make):
+    body = {
+        "name": "X",
+        "organization_id": make.org()["id"],
+        "stage": "new",
+        "value": 1,
+        "close_date": "2027-01-01",
+        "probability": None,
+    }
+    reply = client.post("/api/deals", json=body)
+    assert reply.status_code == 422
+    assert reply.json()["detail"].startswith("probability:")
+
+
+@pytest.mark.parametrize("field", ["name", "organization_id", "stage", "value", "probability", "close_date"])
+def test_edit_refuses_null(client, make, field):
+    deal = make.deal(make.org()["id"])
+    reply = client.patch(f"/api/deals/{deal['id']}", json={field: None})
+    assert reply.status_code == 422
+    assert reply.json()["detail"].startswith(f"{field}:")
+
+
+def test_edit_can_clear_the_main_contact(client, make):
+    deal = make.deal(make.org()["id"], contact_id=make.contact()["id"])
+    reply = client.patch(f"/api/deals/{deal['id']}", json={"contact_id": None})
+    assert reply.status_code == 200
+    assert reply.json()["contact"] is None
 
 
 def test_new_deal_goes_to_top_of_its_column(client, make):

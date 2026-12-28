@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, Request
-from sqlalchemy import Connection, Engine, Table, create_engine, event, select
+from sqlalchemy import Connection, Engine, Table, create_engine, event, insert, select
 
 from backend.errors import NotFound
 
@@ -35,6 +35,10 @@ def get_conn(request: Request):
 
 
 Conn = Annotated[Connection, Depends(get_conn, scope="function")]
+
+
+def insert_row(conn: Connection, table: Table, fields: dict) -> int:
+    return conn.execute(insert(table).values(**fields).returning(table.c.id)).scalar_one()
 
 
 def fetch_row(conn: Connection, table: Table, row_id: int, what: str) -> dict:

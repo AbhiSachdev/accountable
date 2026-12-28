@@ -3,9 +3,13 @@ export type DeleteMessage = { allowed: boolean; text: string }
 
 export function organizationDelete(name: string, counts: { contacts: number; deals: number }): DeleteMessage {
   if (counts.deals > 0) {
-    return { allowed: false, text: `${name} has ${count(counts.deals, 'deal')}, so it can't be deleted. Delete or move its deals first.` }
+    return {
+      allowed: false,
+      text: `${name} has ${count(counts.deals, 'deal')}, so it can't be deleted. Delete or move its deals first.`,
+    }
   }
-  const kept = counts.contacts > 0 ? ` Its ${count(counts.contacts, 'contact')} will be kept, with no organization.` : ''
+  const kept =
+    counts.contacts > 0 ? ` Its ${count(counts.contacts, 'contact')} will be kept, with no organization.` : ''
   return { allowed: true, text: `Delete ${name}?${kept}` }
 }
 

@@ -8,7 +8,7 @@ from backend import clock
 from backend.activities import queries as activity_queries
 from backend.db import Conn
 from backend.deals import queries
-from backend.fields import RequiredText
+from backend.fields import UNSET, RequiredText
 
 router = APIRouter(prefix="/deals", tags=["deals"])
 
@@ -23,18 +23,18 @@ class DealIn(BaseModel):
     contact_id: int | None = None
     stage: Stage
     value: Value
-    probability: Probability = None
+    probability: Probability = UNSET
     close_date: date
 
 
 class DealPatch(BaseModel):
-    name: RequiredText = None
-    organization_id: int = None
+    name: RequiredText = UNSET
+    organization_id: int = UNSET
     contact_id: int | None = None
-    stage: Stage = None
-    value: Value = None
-    probability: Probability = None
-    close_date: date = None
+    stage: Stage = UNSET
+    value: Value = UNSET
+    probability: Probability = UNSET
+    close_date: date = UNSET
 
 
 class Move(BaseModel):

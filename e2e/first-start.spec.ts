@@ -3,7 +3,9 @@ import { expect, test } from './fixtures'
 test('lands on the dashboard with a greeting, and every section shows sample data', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveTitle('Dashboard | Accountable')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Good (morning|afternoon|evening)\. [A-Z][a-z]+day, [A-Z][a-z]+ \d{1,2}$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    /^Good (morning|afternoon|evening)\. [A-Z][a-z]+day, [A-Z][a-z]+ \d{1,2}$/,
+  )
 
   await expect(page.getByRole('list', { name: 'Overdue' }).getByRole('listitem').first()).toBeVisible()
   await expect(page.getByRole('list', { name: 'Next 7 days' }).getByRole('listitem').first()).toBeVisible()

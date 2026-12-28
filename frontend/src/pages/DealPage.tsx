@@ -25,7 +25,11 @@ function StageRow({ stage }: { stage: Stage }) {
       {STAGES.map((s, i) => {
         const here = i === current
         const passed = stage !== 'lost' && i < current
-        const style = here ? { background: s.color, color: s.on } : passed ? { background: s.tint, color: s.ink } : undefined
+        const style = here
+          ? { background: s.color, color: s.on }
+          : passed
+            ? { background: s.tint, color: s.ink }
+            : undefined
         return (
           <li key={s.key} className={styles.step} style={style} aria-current={here ? 'step' : undefined}>
             {s.label}
@@ -108,7 +112,12 @@ export default function DealPage() {
           initial={data}
           saving={edit.isPending}
           onCancel={close}
-          onSave={(values) => edit.mutate({ id, ...values }, { onSuccess: close, onError: () => show("Couldn't save the deal. Try again.") })}
+          onSave={(values) =>
+            edit.mutate(
+              { id, ...values },
+              { onSuccess: close, onError: () => show("Couldn't save the deal. Try again.") },
+            )
+          }
         />
       </FormDialog>
       {dialog === 'delete' && (

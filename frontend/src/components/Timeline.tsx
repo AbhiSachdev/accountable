@@ -69,7 +69,12 @@ export default function Timeline({ entries, today, showOn, onToggle, onEdit, onD
                 <button type="button" className="icon-button" aria-label="Edit activity" onClick={() => onEdit(entry)}>
                   <Pencil size={15} aria-hidden="true" />
                 </button>
-                <button type="button" className="icon-button" aria-label="Delete activity" onClick={() => onDelete(entry)}>
+                <button
+                  type="button"
+                  className="icon-button"
+                  aria-label="Delete activity"
+                  onClick={() => onDelete(entry)}
+                >
                   <Trash2 size={15} aria-hidden="true" />
                 </button>
               </div>

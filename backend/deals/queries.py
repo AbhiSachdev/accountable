@@ -1,11 +1,11 @@
 from datetime import date, datetime
 
-from sqlalchemy import Connection, delete, func, insert, select, update
+from sqlalchemy import Connection, delete, func, select, update
 
 from backend.activities.queries import add_stage_entry
 from backend.contacts.queries import make_customer
-from backend.db import fetch_row
-from backend.deals.rules import new_order, stage_change
+from backend.db import fetch_row, insert_row
+from backend.deals.rules import new_deal, new_order, stage_change
 from backend.tables import activities, contacts, deals, organizations
 
 
@@ -17,7 +17,9 @@ def _check_links(conn: Connection, fields: dict) -> None:
 
 
 def _column(conn: Connection, stage: str) -> list[int]:
-    return list(conn.execute(select(deals.c.id).where(deals.c.stage == stage).order_by(deals.c.position, deals.c.id)).scalars())
+    return list(
+        conn.execute(select(deals.c.id).where(deals.c.stage == stage).order_by(deals.c.position, deals.c.id)).scalars()
+    )
 
 
 def _write_positions(conn: Connection, ids: list[int]) -> None:
@@ -53,10 +55,20 @@ def list_deals(conn: Connection) -> list[dict]:
 
 def get_deal(conn: Connection, deal_id: int) -> dict:
     deal = fetch_row(conn, deals, deal_id, "Deal")
-    org = conn.execute(select(organizations.c.id, organizations.c.name).where(organizations.c.id == deal["organization_id"])).mappings().one()
+    org = (
+        conn.execute(
+            select(organizations.c.id, organizations.c.name).where(organizations.c.id == deal["organization_id"])
+        )
+        .mappings()
+        .one()
+    )
     deal["organization"] = dict(org)
     deal["contact"] = (
-        dict(conn.execute(select(contacts.c.id, contacts.c.name).where(contacts.c.id == deal["contact_id"])).mappings().one())
+        dict(
+            conn.execute(select(contacts.c.id, contacts.c.name).where(contacts.c.id == deal["contact_id"]))
+            .mappings()
+            .one()
+        )
         if deal["contact_id"] is not None
         else None
     )
@@ -66,8 +78,8 @@ def get_deal(conn: Connection, deal_id: int) -> dict:
 
 def create_deal(conn: Connection, fields: dict, today: date, now: datetime) -> dict:
     _check_links(conn, fields)
-    values, entry = stage_change(None, fields, today)
-    deal_id = conn.execute(insert(deals).values(**values, position=-1)).inserted_primary_key[0]
+    values, entry = new_deal(fields, today)
+    deal_id = insert_row(conn, deals, {**values, "position": -1})
     _place(conn, deal_id, None, values["stage"], 0)
     add_stage_entry(conn, deal_id, entry, now)
     _customer_rule(conn, deal_id)

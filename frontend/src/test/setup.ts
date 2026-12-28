@@ -1,5 +1,20 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterEach } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, vi } from 'vitest'
+import { TODAY } from './samples'
+import { saves, server } from './server'
 
-afterEach(cleanup)
+beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(`${TODAY}T10:30:00`) })
+})
+
+afterEach(() => {
+  cleanup()
+  server.resetHandlers()
+  saves.length = 0
+  vi.useRealTimers()
+})
+
+afterAll(() => server.close())
