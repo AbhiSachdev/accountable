@@ -1,5 +1,7 @@
 # Plan: building the Accountable MVP
 
+> Note: this is the plan as it was when the MVP was built. `docs/intent.md` is now `intent.md` in this folder. The rule numbers refer to `docs/spec.md` as it was then, in commit 251b1bb.
+
 This plan builds what `docs/intent.md` asks for and `docs/spec.md` describes, with the stack in `docs/TECH_STACK.md`. The screens follow `docs/mockups/chosen.html` and its two screenshots. The brand rules are in `.claude/skills/brand/SKILL.md`.
 
 Where this plan says "rule 13", it means the numbered choice in `docs/spec.md`. The spec wins if the two ever disagree.
