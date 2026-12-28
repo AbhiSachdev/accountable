@@ -1,6 +1,6 @@
 ## How to run
 
-You need Node 24 or later, uv and Google Chrome, and gitleaks for `npm run check`. The first install needs an internet connection; after that the app works offline.
+You need Node 24 or later, uv and Google Chrome, and gitleaks for `npm run check` and for every commit. The first install needs an internet connection; after that the app works offline.
 
 - `npm install`, once. uv sets up Python by itself the first time a command uses it.
 - `npm run dev` starts the backend on port 8000 and the app on port 5173, and opens the dashboard in the browser. A new database is filled with sample data.
@@ -33,3 +33,4 @@ The data lives in `data/accountable.db`. Set `ACCOUNTABLE_DB` to use another fil
 - 2026-12-28: Docs reorganized for future changes. `docs/spec.md` now describes the whole product as it stands and is read first. The MVP's `intent.md` and `plan.md` moved to `docs/changes/mvp/`, and each new change gets its own folder in `docs/changes/`. No code changed.
 - 2026-12-28: Coding standards added in `docs/STANDARDS.md`. `AGENTS.md` points to them and `docs/REVIEW.md` checks changes against them. No code changed.
 - 2026-12-28: `npm run check`, `npm run check:quick` and `npm run format` added. All the code is formatted, and everything the checks found is fixed with no rule turned off or weakened. Unit test coverage is now 98% for both the backend and the frontend. 97 backend, 227 frontend and 45 browser tests pass. The app behaves the same, except that Edit activity now opens on its first field, not its Close button.
+- 2026-12-28: Three hooks added. lefthook formats the staged files before each commit, then runs lint, types and gitleaks. In Claude Code, one hook runs `npm run check:quick` at the end of a turn and sends back a failure once, and another blocks edits to `.env` and any shell command that names it. The commit hook was tested with real commits in a scratch clone, and the other two in real Claude Code sessions as well. The `npm test` and `git push` permission rules in `.claude/settings.json` had a stray space that stopped them working, now fixed. The app didn't change.

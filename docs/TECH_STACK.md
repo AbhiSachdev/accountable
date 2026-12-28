@@ -33,3 +33,5 @@ The checks are:
 2. ruff and ty for the backend
 3. gitleaks for secrets, in the files and in git's history. A git-ignored `.env` is allowed, a committed one isn't
 4. Unit test coverage of at least 80%, for the backend and the frontend separately
+
+lefthook runs the checks, without the tests, before each commit. `npm install` sets it up through the `prepare` script, because npm 12 blocks lefthook's own install script.

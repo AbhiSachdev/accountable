@@ -1,0 +1,27 @@
+glob_matcher: doublestar
+
+pre-commit:
+  piped: true
+  jobs:
+    # The same files that `npm run format` covers
+    - name: prettier
+      glob: ['{frontend,e2e}/**', playwright.config.ts, eslint.config.js]
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    - name: ruff format
+      glob: 'backend/**/*.py'
+      run: uv run ruff format {staged_files}
+      stage_fixed: true
+    - name: checks
+      group:
+        parallel: true
+        jobs:
+          - name: lint
+            run: npm run lint
+          - name: types
+            run: npm run types
+          - name: gitleaks
+            run: gitleaks git --pre-commit --staged --redact --verbose --no-banner
+            fail_text: >-
+              take the secret out of the staged files. If gitleaks isn't installed,
+              run "brew install gitleaks" on Mac or "winget install -e --id Gitleaks.Gitleaks" on Windows

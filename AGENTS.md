@@ -19,5 +19,6 @@ Update `docs/STATUS.md` when you finish a piece of work
 - `npm run check:quick` is the same without the end-to-end tests. Use it while you work.
 - `npm run format` fixes the formatting.
 - Fix what the checks find. Don't turn off or weaken a rule, or lower the coverage, without asking first.
+- Hooks run some of this for you. A commit formats the staged files, then runs lint, types and gitleaks (`lefthook.yml`). In Claude Code, `npm run check:quick` runs when you finish a turn, and you can't touch `.env` (`.claude/hooks/`). Don't skip or work around a hook.
 - `npm test` runs every test: backend unit tests (pytest), then the frontend type check and unit tests (Vitest), then the end-to-end tests in Chrome (Playwright). It stops at the first suite that fails.
 - The tests start the app themselves on their own ports (8100, 5180) with their own database (`data/e2e.db`), so nothing else needs to be running and your data is never touched.
