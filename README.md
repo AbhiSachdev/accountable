@@ -21,7 +21,7 @@ _If you're looking at this in VS Code or Cursor, right-click `README.md` in the 
 ## Key links
 
 - The slides for every day and the two PDF handouts: [my Google Drive folder](https://drive.google.com/drive/folders/1ar40RuSIJxJC5CJavHsEDE8CECqEZrC1?usp=sharing)
-- My curriculum of courses on Udemy: [edwarddonner.com/curriculum](https://edwarddonner.com/curriculum)
+- All my courses on Udemy: [edwarddonner.com/courses](https://edwarddonner.com/courses/)
 - My digital avatar, which answers common questions about my courses: [edwarddonner.com/avatar](https://edwarddonner.com/avatar)
 
 And in case you haven't heard it from me enough, I'd be delighted if you'd consider connecting or following on [LinkedIn](https://www.linkedin.com/in/eddonner/) or subscribing on [YouTube](https://youtube.com/@edward.donner).
@@ -42,6 +42,7 @@ The guides for each agent:
 - [OpenCode](course/coding_agents/opencode.md)
 - [Pi](course/coding_agents/pi.md)
 - [Antigravity CLI](course/coding_agents/antigravity.md)
+- [Devin CLI](community_contributions/LieBieS/devin.md) (community contribution)
 
 ## For immediate help
 
@@ -74,6 +75,14 @@ git checkout --no-track -B main origin/week1day2-end
 
 Each day's instructions give these commands with a branch name for that day.
 
+If `data/accountable.db` is from your own build, rename it before you run my version. The database isn't in git and stays in place when you switch branches. My version can then fail with an error such as "no such table" or "Can't locate revision". Stop the app, then run this command. If you already have an `accountable-mine.db`, choose another name.
+
+```bash
+mv data/accountable.db data/accountable-mine.db
+```
+
+My version makes a new database the next time you run it. To go back to your own build, rename my database and give yours its original name again.
+
 ## Share your work
 
 I'd love to see what you build! Please share it with a pull request to `community_contributions`. A pull request needs your own fork of the repo. We make one at the start of Week 1 Day 3, and at the end of that day you share the documents you wrote. The steps, and how to pull my latest changes, are in [course/for_agents/AGENT_GIT_GUIDE.md](course/for_agents/AGENT_GIT_GUIDE.md), and your coding agent can take you through them.
@@ -98,8 +107,14 @@ I'd love to see what you build! Please share it with a pull request to `communit
 
 **Day 2: Deliver as a Team.** A team builds two features at the same time: products and company settings. The lead prepares `main` first, then two developers each build one feature with their own coding agent in their own worktree, and the person who merges brings both together. Follow along with my checkpoints in [course/instructions/week2day2.md](course/instructions/week2day2.md). My build: `git checkout week2day2-end`, then `npm run seed` and `npm run dev`.
 
+**Day 2 optional extra: AWS AI-DLC.** Use Claude Code and AWS's AI-DLC v2 to build Accountable Status, a status page for Accountable. Every step is in its repo: [ed-donner/accountable-status](https://github.com/ed-donner/accountable-status).
+
 **Day 3: Large Codebases, Security, Testing.** A bigger team builds quotes, invoices and bills at the same time, and the integration lead merges them, tracking down a bug along the way. Then the lead makes one Money section while four developers work on the merged code: a review, a refactor, the sample data and a cash flow chart. Follow along with my checkpoints in [course/instructions/week2day3.md](course/instructions/week2day3.md). My build: `git checkout week2day3-end`, then `npm run seed` and `npm run dev`.
 
+**Day 3 optional extra: a large codebase.** Use Claude Code to make a small change to Odoo, a suite of business apps with about 3 million lines of code. Every step is in my fork of Odoo: [ed-donner/ownership](https://github.com/ed-donner/ownership).
+
 **Day 4: Cloud Agents, Software Factory.** A software factory builds the accounting side of Accountable. Each issue starts a coding agent on GitHub's own computers, which takes it through the six stages and opens a pull request. A second agent reviews each one, and the lead merges. The books come first, then profit and loss, a balance sheet, the journal, aged balances, and an invoice made from an accepted quote. Follow along with my checkpoints in [course/instructions/week2day4.md](course/instructions/week2day4.md). My build: `git checkout week2day4-end`, then `npm run seed` and `npm run dev`.
+
+**Day 4 optional extra: Claude Code Projects.** Use Claude Code Projects to build Accountable Support, a ticket system for the support team behind Accountable. Every step is in its template repo: [ed-donner/accountable-support](https://github.com/ed-donner/accountable-support).
 
 **Day 5: Capstone.** Build an AI Copilot into your own version of Accountable: a panel where you ask about your CRM and books in plain English and have it make changes for you. You take it through the six stages from one intent, then deploy it to Render. Its model comes from OpenRouter, which offers free models. Every prompt is in [course/instructions/week2day5.md](course/instructions/week2day5.md). Then your assignment: an import from Salesforce, Pipedrive or another CRM of your choice. My build: `git checkout week2day5-end`, then `npm run seed` and `npm run dev`.
