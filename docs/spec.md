@@ -198,6 +198,7 @@ An activity with a follow-up date is a follow-up until it's marked done.
 - The app starts in light mode, whatever the computer's own setting is.
 - Everything on screen changes at once, with no reload, so nothing typed is lost.
 - The choice is remembered after a refresh and after a restart. It's kept in the browser and isn't part of the data, so going back to the sample data doesn't change it.
+- If the app is open in two tabs, the other tab changes when it's refreshed.
 - A page opens in the chosen mode, with no flash of the other one.
 - Every section follows the mode, and so do the charts, dialogs, messages and tooltips, and the browser's own parts, such as date pickers, drop-down lists and scroll bars.
 
@@ -352,6 +353,8 @@ These change with the mode:
 | Text | Midnight `#073B4C` | Sea Mist `#CDD8DB` |
 | Secondary text and chart axes | Muted ink `#456C79` | Lost grey `#8FA7AE` |
 | Field outlines | Sea Mist `#CDD8DB` | Muted ink `#456C79` |
+| Lines between rows and across the charts | `#E6EBED` | `#2B3234` |
+| The tint on hover | `#F5F8F9` | `#021217` |
 | Won, messages, tooltips, and the chosen filter chip and activity type | Midnight, with white text | Sea Mist, with Midnight text |
 
 The bright colors are hard to read as small text, so tags pair a tint with a text shade. In light mode the tint is light and the text shade is darker than the color. In dark mode the tint is dark and the text shade is lighter. The text shade is also used for text on its own, such as Cerulean for links and Sea Green for the current section.
@@ -401,8 +404,9 @@ Text on a solid stage color:
 
 - **Panels:** 20px corners, with no outline and at most a very soft shadow. There are no colored stripes on one edge and no line across the top of the page.
 - **Cards:** 12px corners. A picked-up card has a Cerulean outline and a deeper shadow.
-- **Dialogs and messages:** they float above the page with a deeper shadow. Dialogs have 20px corners and messages have 12px. A shadow doesn't show in dark mode, so the page behind a dialog is covered with see-through Midnight, which sets the black dialog apart from the black panels.
+- **Dialogs and messages:** they float above the page with a deeper shadow. Dialogs have 20px corners and messages have 12px. A shadow doesn't show in dark mode, so the page behind a dialog is covered with see-through Midnight, at 60%, which sets the black dialog apart from the black panels.
 - **Buttons and fields:** 8px corners.
+- **The dark mode switch:** Lost grey when it's off and Sea Green when it's on, with a knob in the panel color.
 - **Tags and chips:** fully rounded. The probability on a card is a smaller square tag.
 - **Late deals:** marked with a Raspberry "Late" tag, not a stripe or a colored border.
 - **Gradients:** only the soft fill under the revenue line.

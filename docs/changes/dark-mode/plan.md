@@ -193,12 +193,14 @@ The existing tests stay as they are and still pass (1). No backend tests change.
 
 In Google Chrome, with the console open, after `npm run seed`:
 
-- [ ] Every screen in dark mode, checked by eye against the brand and the spec's colors
+The agent did the ticked ones on 2026-12-28 and 2026-12-29, by driving Chrome and looking at the screenshots. The scroll bars are dark. The pop-ups can't be photographed, so they're left for a person.
+
+- [x] Every screen in dark mode, checked by eye against the brand and the spec's colors
 - [ ] The date picker, the drop-down lists, the industry suggestions and the scroll bars are dark
-- [ ] A dialog stands out from the panels behind it
-- [ ] Refresh each section in dark mode, and see no flash
-- [ ] Drag a card by mouse in dark mode, and see its Cerulean outline
-- [ ] Reach the switch with Tab, see its focus ring, and turn it on and off with Space
-- [ ] Stop and restart `npm run dev`, and see dark mode still on
-- [ ] The switch and the sidebar at 1280 and 1024 wide, and in a short window
-- [ ] No errors in the console at any point
+- [x] A dialog stands out from the panels behind it
+- [x] Refresh each section in dark mode, and see no flash
+- [x] Drag a card by mouse in dark mode, and see its Cerulean outline
+- [x] Reach the switch with Tab, see its focus ring, and turn it on and off with Space
+- [x] Stop and restart `npm run dev`, and see dark mode still on
+- [x] The switch and the sidebar at 1280 and 1024 wide, and in a short window
+- [x] No errors in the console at any point

@@ -5,6 +5,8 @@ const apiPort = process.env.ACCOUNTABLE_API_PORT ?? '8000'
 
 export default defineConfig({
   plugins: [react()],
+  // Set by the end-to-end tests. With a cache of their own, they can run while the app is open
+  cacheDir: process.env.ACCOUNTABLE_VITE_CACHE,
   server: {
     port: 5173,
     strictPort: true,

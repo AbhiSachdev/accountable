@@ -25,7 +25,7 @@ export default defineConfig({
       command: 'npx vite --port 5180 --strictPort',
       cwd: 'frontend',
       url: 'http://localhost:5180',
-      env: { ACCOUNTABLE_API_PORT: '8100' },
+      env: { ACCOUNTABLE_API_PORT: '8100', ACCOUNTABLE_VITE_CACHE: 'node_modules/.vite-e2e' },
       reuseExistingServer: false,
       timeout: 120_000,
     },
