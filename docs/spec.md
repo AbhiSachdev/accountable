@@ -37,7 +37,7 @@ One salesperson, every day, on their own laptop or desktop computer, in Google C
 
 - Sign-in, user accounts, several people sharing the same data, or a record of who did what
 - Use from any computer other than the one it runs on
-- Dark mode, or a layout for phones
+- Following the computer's own dark mode setting, or a layout for phones
 - AI features
 - Email, calendar or phone integrations
 - Currencies other than US dollars
@@ -186,11 +186,20 @@ An activity with a follow-up date is a follow-up until it's marked done.
 
 ### Layout
 
-- A white sidebar floats on the left, with the Accountable name, its mark and the five sections, each with an icon. The current section is highlighted.
+- A sidebar floats on the left, with the Accountable name, its mark and the five sections, each with an icon. The current section is highlighted. The dark mode switch is at the bottom.
 - Each page has its title at the top, usually with a short line under it (such as "42 contacts") and its buttons on the right.
-- Content sits in white panels on the light grey page.
+- Content sits in panels: white on a light grey page, or black on a dark blue page in dark mode.
 - The browser tab shows the page or the record's name, such as "Deals | Accountable".
 - Screens are designed for 1280px wide and up, and work down to 1024px. In narrower windows the board and wide tables scroll sideways, and the dashboard and record pages stack into one column.
+
+### Dark mode
+
+- A switch labeled "Dark mode", with a moon icon, turns it on and off. It's in the sidebar, so it's on every page.
+- The app starts in light mode, whatever the computer's own setting is.
+- Everything on screen changes at once, with no reload, so nothing typed is lost.
+- The choice is remembered after a refresh and after a restart. It's kept in the browser and isn't part of the data, so going back to the sample data doesn't change it.
+- A page opens in the chosen mode, with no flash of the other one.
+- Every section follows the mode, and so do the charts, dialogs, messages and tooltips, and the browser's own parts, such as date pickers, drop-down lists and scroll bars.
 
 ### Tables
 
@@ -258,7 +267,7 @@ Emails and phone numbers are links that open the computer's own email or phone a
 
 ### Deals
 
-Table at `/deals`: name, organization, main contact, stage, value, probability, expected revenue and close date. A late deal's close date is in dark Raspberry with a "Late" tag next to it.
+Table at `/deals`: name, organization, main contact, stage, value, probability, expected revenue and close date. A late deal's close date is in the Raspberry text shade with a "Late" tag next to it.
 
 Page at `/deals/:id`:
 
@@ -272,7 +281,7 @@ The board at `/pipeline`:
 
 - **Header:** a Midnight panel with the number of open deals, their total value and expected revenue, an "Add deal" button, and a strip of the open stages sized by value, each with its share.
 - **Columns:** six, one per stage, in order. Each has its color, name and number of deals, its total value, and an "Add deal" button that opens the deal form at that stage. Open columns also show their expected revenue and a bar for their share of the pipeline. Won and Lost are narrower and say "All time".
-- **Open cards:** the deal's name, value, organization, probability, close date and its main contact's initials. A late card has its date in dark Raspberry and a "Late" tag.
+- **Open cards:** the deal's name, value, organization, probability, close date and its main contact's initials. A late card has its date in the Raspberry text shade and a "Late" tag.
 - **Won and Lost cards:** smaller, with the deal's name, close date and value.
 - **Opening a deal:** click its card, or press Enter on it.
 - **Moving a card:** drag it to any place in any column, by mouse or keyboard. On the keyboard, Space picks it up, the arrow keys move it, Space drops it and Escape puts it back. Moves are announced to screen readers.
@@ -306,7 +315,7 @@ Each timeline entry shows:
 
 ## Look and feel
 
-The brand guidelines come first. The dashboard and pipeline were designed in `docs/mockups/chosen.html`, with screenshots beside it.
+The brand guidelines come first. The dashboard and pipeline were designed in `docs/mockups/chosen.html`, in light mode, with screenshots beside it. Dark mode has the same layout, fonts, sizes and shapes, and changes only the colors.
 
 ### Fonts
 
@@ -322,31 +331,47 @@ Main sizes: 12px and 13px for small labels, 14px for body text and tables, 16px 
 
 ### Colors
 
+These are the same in both modes:
+
 | Name | Hex | Used for |
 | --- | --- | --- |
 | Sea Green | `#06D6A0` | Primary buttons (Midnight text), ticked boxes, the revenue line, New |
 | Marigold | `#FFC145` | The deals won bars, Qualified |
 | Coral | `#F78C6B` | Proposal |
 | Cerulean | `#118AB2` | Negotiation, the focus ring |
-| Raspberry | `#EF476F` | Things that need attention: late deals, overdue follow-ups and deleting. Always shown as its tint or its darker shade |
-| Midnight | `#073B4C` | Text, Won, the pipeline header, messages, the chosen filter chip |
+| Raspberry | `#EF476F` | Things that need attention: late deals, overdue follow-ups and deleting. Always shown as its tint or its text shade, except on the delete button, below |
+| Midnight | `#073B4C` | The pipeline header, with white text and Sea Mist secondary text |
 | Lost grey | `#8FA7AE` | Lost |
-| Muted ink | `#456C79` | Secondary text and chart axes |
-| Sea Mist | `#CDD8DB` | Field outlines, and secondary text on Midnight |
-| Page | `#F0F4F5` | The page background |
-| Panel | `#FFFFFF` | Panels, cards, tables and dialogs |
 
-The bright colors are hard to read as small text, so tags pair a light tint with a darker shade. The darker shade is also used for text on its own, such as Cerulean for links and Sea Green for the current section. Each one has a contrast of at least 4.5 on white, on the page grey and on its own tint. The delete button is the darker Raspberry with white text, because white on the bright one falls below 4.5.
+These change with the mode:
 
-| Color | Tint | Text shade |
+| Used for | Light mode | Dark mode |
 | --- | --- | --- |
-| Sea Green | `#DAF9F1` | `#037658` |
-| Marigold | `#FFF6E3` | `#8C6A26` |
-| Coral | `#FEEEE9` | `#A15B46` |
-| Cerulean | `#DBEDF3` | `#0E6E8E` |
-| Raspberry | `#FDE3E9` | `#B33553` |
-| Midnight | `#E1E8EA` | `#073B4C` |
-| Lost grey | `#E6EBED` | `#456C79` |
+| The page background | `#F0F4F5` | `#04232E` |
+| Panels, cards, tables and dialogs | White `#FFFFFF` | Black `#000000` |
+| Text | Midnight `#073B4C` | Sea Mist `#CDD8DB` |
+| Secondary text and chart axes | Muted ink `#456C79` | Lost grey `#8FA7AE` |
+| Field outlines | Sea Mist `#CDD8DB` | Muted ink `#456C79` |
+| Won, messages, tooltips, and the chosen filter chip and activity type | Midnight, with white text | Sea Mist, with Midnight text |
+
+The bright colors are hard to read as small text, so tags pair a tint with a text shade. In light mode the tint is light and the text shade is darker than the color. In dark mode the tint is dark and the text shade is lighter. The text shade is also used for text on its own, such as Cerulean for links and Sea Green for the current section.
+
+| Color | Light tint | Light text shade | Dark tint | Dark text shade |
+| --- | --- | --- | --- | --- |
+| Sea Green | `#DAF9F1` | `#037658` | `#024B38` | `#5DE4C1` |
+| Marigold | `#FFF6E3` | `#8C6A26` | `#594418` | `#FFD786` |
+| Coral | `#FEEEE9` | `#A15B46` | `#563125` | `#FAB49F` |
+| Cerulean | `#DBEDF3` | `#0E6E8E` | `#06303E` | `#64B3CD` |
+| Raspberry | `#FDE3E9` | `#B33553` | `#541927` | `#F587A1` |
+| Won | `#E1E8EA` | `#073B4C` | `#073B4C` | `#CDD8DB` |
+| Lost grey | `#E6EBED` | `#456C79` | `#2B3234` | `#8FA7AE` |
+
+The delete button is `#B33553` with white text in both modes, because white on the bright Raspberry falls below 4.5.
+
+### Contrast
+
+- Each text shade has a contrast of at least 4.5 on the panels, on the page and on its own tint, in both modes.
+- In dark mode, so does all other text, including labels and small counts on solid colors. The only exceptions are a ticked follow-up as it fades away, the faint copy a picked-up card leaves in its place, and a button while it can't be used.
 
 ### Stage and status colors
 
@@ -356,10 +381,15 @@ The bright colors are hard to read as small text, so tags pair a light tint with
 | Qualified | Marigold |
 | Proposal | Coral |
 | Negotiation | Cerulean |
-| Won | Midnight |
+| Won | Midnight, or Sea Mist in dark mode |
 | Lost | Lost grey |
 
-The open stages follow the brand's order. Won is Midnight rather than Sea Green, so no two stages share a color. On a solid stage color, text is white on Negotiation and Won, and Midnight on the rest.
+The open stages follow the brand's order. Won has its own color rather than Sea Green, so no two stages share one.
+
+Text on a solid stage color:
+
+- **Light mode:** white on Negotiation and Won, and Midnight on the rest.
+- **Dark mode:** black on Negotiation, and Midnight on the rest.
 
 | Contact status | Color |
 | --- | --- |
@@ -371,12 +401,12 @@ The open stages follow the brand's order. Won is Midnight rather than Sea Green,
 
 - **Panels:** 20px corners, with no outline and at most a very soft shadow. There are no colored stripes on one edge and no line across the top of the page.
 - **Cards:** 12px corners. A picked-up card has a Cerulean outline and a deeper shadow.
-- **Dialogs and messages:** they float above the page with a deeper shadow. Dialogs have 20px corners and messages have 12px.
+- **Dialogs and messages:** they float above the page with a deeper shadow. Dialogs have 20px corners and messages have 12px. A shadow doesn't show in dark mode, so the page behind a dialog is covered with see-through Midnight, which sets the black dialog apart from the black panels.
 - **Buttons and fields:** 8px corners.
 - **Tags and chips:** fully rounded. The probability on a card is a smaller square tag.
 - **Late deals:** marked with a Raspberry "Late" tag, not a stripe or a colored border.
 - **Gradients:** only the soft fill under the revenue line.
-- **Tables:** 44px rows with a light tint on hover. Figures are right-aligned.
+- **Tables:** 44px rows with a faint tint on hover. Figures are right-aligned.
 - **Focus:** keyboard focus always shows a Cerulean ring.
 
 ### Words
@@ -463,7 +493,8 @@ All requests and replies are JSON. A `PATCH` changes only the fields it's sent. 
 - **Dialogs, messages and tooltips:** Radix UI.
 - **Icons and dates:** lucide-react and date-fns.
 - **Forms:** plain React state, with no form library.
-- **Styles:** CSS modules, with no CSS framework. Colors, fonts, sizes, corners and spacing are CSS variables in `frontend/src/styles/theme.css`. White text and a few overlays are written directly in the component styles.
+- **Styles:** CSS modules, with no CSS framework. Colors, fonts, sizes, corners and spacing are CSS variables in `frontend/src/styles/theme.css`. That includes every color, even white text and overlays. Dark mode gives the color variables new values in that one file, and components have no dark mode styles of their own.
+- **Dark mode:** the choice is kept in the browser's local storage and is applied before the page first shows. The backend knows nothing about it.
 
 ### Commands
 
@@ -480,7 +511,7 @@ Two settings change the defaults: `ACCOUNTABLE_DB` is the database file (`data/a
 
 - **pytest**, in `backend/tests/`: the stage rules, deletes, timelines, follow-ups, every dashboard figure, start-up and the sample data. Each test has its own database and a chosen date.
 - **Vitest**, beside the code it tests: formats, the board's figures, the late check, the delete messages, and the main forms and components.
-- **Playwright**, in `e2e/`: what a salesperson does in each section, in the installed Google Chrome. Any error in the browser's console fails the test. One test checks that no screen requests anything from outside the computer.
+- **Playwright**, in `e2e/`: what a salesperson does in each section, in the installed Google Chrome. Any error in the browser's console fails the test. One test checks that no screen requests anything from outside the computer. Another turns on dark mode, reloads the page and checks that it's still on.
 
 The browser tests start the app themselves, with their own ports and database, so they never touch real data and can run while the app is open.
 
