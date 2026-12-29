@@ -193,7 +193,7 @@ The existing tests stay as they are and still pass (1). No backend tests change.
 
 In Google Chrome, with the console open, after `npm run seed`:
 
-The agent did the ticked ones on 2026-12-28 and 2026-12-29, by driving Chrome and looking at the screenshots. The scroll bars are dark. The pop-ups can't be photographed, so they're left for a person.
+The agent did the ticked ones on 2026-12-28 and 2026-12-29, by driving Chrome and looking at the screenshots. The scroll bars are dark. Playwright can't photograph the pop-ups, so they're left for a person. On 2026-12-29 the date picker was dark, but the industry suggestions were white. That fix is left for later, under Ideas for later in `docs/STATUS.md`. The drop-down lists are still to check.
 
 - [x] Every screen in dark mode, checked by eye against the brand and the spec's colors
 - [ ] The date picker, the drop-down lists, the industry suggestions and the scroll bars are dark

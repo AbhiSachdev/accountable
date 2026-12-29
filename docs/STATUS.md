@@ -10,6 +10,10 @@ You need Node 24 or later, uv and Google Chrome, and gitleaks for `npm run check
 
 The data lives in `data/accountable.db`. Set `ACCOUNTABLE_DB` to use another file.
 
+## Ideas for later
+
+- 2026-12-29: In dark mode, the industry suggestions on the organization form open white, and away from their field. The browser draws them, from the `<datalist>` in `frontend/src/forms/OrganizationForm.tsx`. The screenshot looks like a code editor's built-in browser, so check Google Chrome first. Left for later, and it doesn't hold up the merge.
+
 ## Progress
 
 
