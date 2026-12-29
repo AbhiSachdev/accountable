@@ -7,7 +7,7 @@ from sqlalchemy import Connection, delete, func, insert, select
 
 from backend import clock
 from backend.db import db_path, make_engine
-from backend.deals.rules import CLOSED_STAGES, LABELS, USUAL_PROBABILITY
+from backend.deals.rules import LABELS, USUAL_PROBABILITY
 from backend.samples import ACTIVITIES, CONTACTS, DEALS, ORGANIZATIONS
 from backend.tables import activities, contacts, deals, metadata, organizations
 
@@ -62,12 +62,21 @@ def build(today: date) -> dict[str, list[dict]]:
                 "position": positions[stage],
             }
         )
-        last_change = -close if stage in CLOSED_STAGES else moved
+        last_change = -close if moved is None else moved
         for step, at in enumerate(path):
             text = f"Added at {LABELS[at]}" if step == 0 else f"Moved from {LABELS[path[step - 1]]} to {LABELS[at]}"
             days_ago = last_change + DAYS_BETWEEN_STAGES * (len(path) - 1 - step)
-            entries.append({"type": "stage", "contact_id": None, "deal_id": deal_ids[name], "description": text,
-                            "occurred_at": moment(days_ago), "follow_up_date": None, "done": False})
+            entries.append(
+                {
+                    "type": "stage",
+                    "contact_id": None,
+                    "deal_id": deal_ids[name],
+                    "description": text,
+                    "occurred_at": moment(days_ago),
+                    "follow_up_date": None,
+                    "done": False,
+                }
+            )
 
     for kind, on_kind, on, text, days_ago, follow_up, done in ACTIVITIES:
         entries.append(
@@ -87,7 +96,9 @@ def build(today: date) -> dict[str, list[dict]]:
 
 
 def is_empty(conn: Connection) -> bool:
-    return all(conn.execute(select(func.count()).select_from(table)).scalar_one() == 0 for table in metadata.sorted_tables)
+    return all(
+        conn.execute(select(func.count()).select_from(table)).scalar_one() == 0 for table in metadata.sorted_tables
+    )
 
 
 def reset(conn: Connection, today: date) -> None:

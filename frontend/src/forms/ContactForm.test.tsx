@@ -15,6 +15,13 @@ describe('ContactForm', () => {
     expect(screen.getByLabelText('Status')).toHaveValue('lead')
   })
 
+  it('needs a name', async () => {
+    const onSave = setup()
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+    expect(screen.getByLabelText('Name')).toHaveAccessibleDescription('Enter a name')
+    expect(onSave).not.toHaveBeenCalled()
+  })
+
   it('shows what is wrong with a bad email', async () => {
     const onSave = setup()
     await userEvent.type(screen.getByLabelText('Name'), 'Dana Reyes')

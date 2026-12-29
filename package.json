@@ -10,14 +10,35 @@
     "dev:api": "uv run uvicorn backend.main:app --host 127.0.0.1 --port 8000",
     "dev:web": "wait-on http://127.0.0.1:8000/docs && npm run dev --workspace frontend",
     "seed": "uv run python -m backend.seed",
+    "check": "npm run check:quick && npm run test:e2e",
+    "check:quick": "concurrently --group npm:format:check npm:lint npm:types npm:secrets npm:test:api npm:test:web",
+    "format": "prettier --write frontend e2e playwright.config.ts eslint.config.js && uv run ruff format backend",
+    "format:check": "prettier --check frontend e2e playwright.config.ts eslint.config.js && uv run ruff format --check backend",
+    "lint": "eslint --max-warnings 0 frontend e2e playwright.config.ts eslint.config.js && uv run ruff check backend",
+    "types": "npm run types --workspace frontend && uv run ty check backend",
+    "secrets": "gitleaks git --redact --no-banner && gitleaks dir --redact --no-banner --config .gitleaks-files.toml",
     "test": "npm run test:api && npm run test:web && npm run test:e2e",
-    "test:api": "uv run pytest",
+    "test:api": "uv run pytest --cov",
     "test:web": "npm run test --workspace frontend",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "prepare": "lefthook install"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
     "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.79.0",
     "wait-on": "^9.5.1"
+  },
+  "overrides": {
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
   }
 }

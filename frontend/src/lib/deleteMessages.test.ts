@@ -34,8 +34,12 @@ describe('delete messages', () => {
   })
 
   it('says what goes with a deal', () => {
-    expect(dealDelete('Fleet tracking rollout', 6).text).toBe('Delete Fleet tracking rollout? This also deletes 6 activities.')
-    expect(dealDelete('Fleet tracking rollout', 1).text).toBe('Delete Fleet tracking rollout? This also deletes 1 activity.')
+    expect(dealDelete('Fleet tracking rollout', 6).text).toBe(
+      'Delete Fleet tracking rollout? This also deletes 6 activities.',
+    )
+    expect(dealDelete('Fleet tracking rollout', 1).text).toBe(
+      'Delete Fleet tracking rollout? This also deletes 1 activity.',
+    )
   })
 
   it('asks before deleting an activity', () => {

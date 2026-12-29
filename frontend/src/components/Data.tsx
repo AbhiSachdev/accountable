@@ -14,7 +14,10 @@ export default function Data({ children }: { children: ReactNode }) {
       shownAt = Date.now()
       show("Couldn't load the data. Check the app is running, then try again.")
     }
-    return new QueryClient({ queryCache: new QueryCache({ onError: failed }), defaultOptions: { queries: { retry: false } } })
+    return new QueryClient({
+      queryCache: new QueryCache({ onError: failed }),
+      defaultOptions: { queries: { retry: false } },
+    })
   })
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>
 }

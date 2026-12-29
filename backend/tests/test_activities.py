@@ -1,3 +1,6 @@
+import pytest
+
+
 def descriptions(client, path):
     return [a["description"] for a in client.get(path).json()]
 
@@ -37,6 +40,14 @@ def test_edit_and_mark_done_and_not_done(client, make):
     assert client.patch(f"/api/activities/{note['id']}", json={"done": False}).json()["done"] is False
     cleared = client.patch(f"/api/activities/{note['id']}", json={"follow_up_date": None}).json()
     assert cleared["follow_up_date"] is None
+
+
+@pytest.mark.parametrize("field", ["type", "description", "occurred_at", "done"])
+def test_edit_refuses_null(client, make, field):
+    note = make.activity(contact_id=make.contact()["id"])
+    reply = client.patch(f"/api/activities/{note['id']}", json={field: None})
+    assert reply.status_code == 422
+    assert reply.json()["detail"].startswith(f"{field}:")
 
 
 def test_stage_entries_cannot_be_edited_or_deleted(client, make):

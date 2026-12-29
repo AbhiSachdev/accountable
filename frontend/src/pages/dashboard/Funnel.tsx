@@ -18,7 +18,11 @@ export default function Funnel({ steps }: { steps: Dashboard['funnel'] }) {
         {steps.map((s) => {
           const stage = stageOf(s.stage)
           return (
-            <li key={s.stage} className={styles.step} style={{ width: `${Math.max(46, (100 * s.value) / top)}%`, background: stage.color, color: stage.on }}>
+            <li
+              key={s.stage}
+              className={styles.step}
+              style={{ width: `${Math.max(46, (100 * s.value) / top)}%`, background: stage.color, color: stage.on }}
+            >
               <span>
                 {stage.label} <small className={styles.stepCount}>{s.count}</small>
               </span>

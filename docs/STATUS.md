@@ -1,10 +1,11 @@
 ## How to run
 
-You need Node 24 or later, uv and Google Chrome. The first install needs an internet connection; after that the app works offline.
+You need Node 24 or later, uv and Google Chrome, and gitleaks for `npm run check` and for every commit. The first install needs an internet connection; after that the app works offline.
 
 - `npm install`, once. uv sets up Python by itself the first time a command uses it.
 - `npm run dev` starts the backend on port 8000 and the app on port 5173, and opens the dashboard in the browser. A new database is filled with sample data.
 - `npm test` runs the backend, frontend and browser tests, and fails if any test fails. It uses its own database and ports, so it never touches your data.
+- `npm run check` runs formatting, lint, types, the scan for secrets and all the tests. `npm run check:quick` leaves out the browser tests, and `npm run format` fixes the formatting.
 - `npm run seed` empties the database and fills it with fresh sample data.
 
 The data lives in `data/accountable.db`. Set `ACCOUNTABLE_DB` to use another file.
@@ -25,7 +26,13 @@ The data lives in `data/accountable.db`. Set `ACCOUNTABLE_DB` to use another fil
 - 2026-12-07: Build phase 5 done: the organization, contact and deal pages, logging activities, and timelines with tick, edit and delete. 75 backend, 39 frontend and 18 browser tests pass.
 - 2026-12-07: Build phase 6 done: the pipeline board, with drag and keyboard moves that show at once and undo with a message if the save fails, column totals, Late tags and Add deal per column. 75 backend, 49 frontend and 27 browser tests pass.
 - 2026-12-07: Build phase 7 done: the dashboard, with the greeting, follow-ups you can tick, expected revenue, revenue won, win rate, the two charts, the funnel and recent activity. 75 backend, 55 frontend and 35 browser tests pass.
-- 2026-12-07: Build phase 8 done: look tests (screenshots, fonts, no outside requests), every screen checked at 1440, 1280 and 1024. 75 backend, 55 frontend and 38 browser tests pass. Left to do by hand: the walkthrough under Proof in `docs/plan.md`.
+- 2026-12-07: Build phase 8 done: look tests (screenshots, fonts, no outside requests), every screen checked at 1440, 1280 and 1024. 75 backend, 55 frontend and 38 browser tests pass. Left to do by hand: the walkthrough under Proof in `docs/changes/mvp/plan.md`.
 - 2026-12-07: Final review fixes: saves commit before the reply, a new activity gets the time it's saved, failed saves each show a message and put back what's saved, and a message says when data can't be loaded. 76 backend, 56 frontend and 45 browser tests pass. Six small issues are noted for later, and the by-hand walkthrough is still to do.
 - 2026-12-07: `npm test` checked: it runs all 76 backend, 56 frontend and 45 browser tests, and exits with an error if any fail (shown with a temporary failing test). How to run the tests is now in `AGENTS.md`.
 - 2026-12-07: Dashboard and pipeline compared with `docs/mockups/chosen.html` in Chrome at 1440 wide, and fixed to match: font sizes and spacing of the follow-ups, money tiles, funnel and recent activity; chart sizes, round $40K steps, and the bar and line charts now share each month's position; the board's side padding, Won and Lost column widths and the card Late tag. The pipeline still fits 1280 without scrolling. 76 backend, 56 frontend and 45 browser tests pass.
+- 2026-12-28: Docs reorganized for future changes. `docs/spec.md` now describes the whole product as it stands and is read first. The MVP's `intent.md` and `plan.md` moved to `docs/changes/mvp/`, and each new change gets its own folder in `docs/changes/`. No code changed.
+- 2026-12-28: Coding standards added in `docs/STANDARDS.md`. `AGENTS.md` points to them and `docs/REVIEW.md` checks changes against them. No code changed.
+- 2026-12-28: `npm run check`, `npm run check:quick` and `npm run format` added. All the code is formatted, and everything the checks found is fixed with no rule turned off or weakened. Unit test coverage is now 98% for both the backend and the frontend. 97 backend, 227 frontend and 45 browser tests pass. The app behaves the same, except that Edit activity now opens on its first field, not its Close button.
+- 2026-12-28: Three hooks added. lefthook formats the staged files before each commit, then runs lint, types and gitleaks. In Claude Code, one hook runs `npm run check:quick` at the end of a turn and sends back a failure once, and another blocks edits to `.env` and any shell command that names it. The commit hook was tested with real commits in a scratch clone, and the other two in real Claude Code sessions as well. The `npm test` and `git push` permission rules in `.claude/settings.json` had a stray space that stopped them working, now fixed. The app didn't change.
+- 2026-12-28: CI added in `.github/workflows/ci.yml`: on every push, GitHub scans for secrets and then runs `npm run check`. In CI, Playwright also writes its HTML report, which is uploaded if the run fails. The steps were tested in a fresh clone on a Mac. The first run on GitHub is still to come.
+- 2026-12-28: `docs/IMPROVE.md` added: how to improve the harness after each change. `AGENTS.md` says to follow it at Deploy, after the review fixes and before the merge. No code changed.

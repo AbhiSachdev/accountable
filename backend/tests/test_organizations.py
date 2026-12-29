@@ -1,3 +1,6 @@
+import pytest
+
+
 def test_add_and_list_with_contact_count_open_deal_count_and_open_value(client, make):
     org = make.org(name="Acme", website="acme.com", industry="Retail", notes="Big account")
     make.contact(organization_id=org["id"])
@@ -45,6 +48,14 @@ def test_edit(client, make):
     assert reply.status_code == 200
     assert reply.json()["industry"] == "Logistics"
     assert reply.json()["name"] == "Northwind Logistics"
+
+
+@pytest.mark.parametrize("field", ["name", "website", "industry", "notes"])
+def test_edit_refuses_null(client, make, field):
+    org = make.org()
+    reply = client.patch(f"/api/organizations/{org['id']}", json={field: None})
+    assert reply.status_code == 422
+    assert reply.json()["detail"].startswith(f"{field}:")
 
 
 def test_delete_without_deals_keeps_contacts_with_no_organization(client, make):

@@ -36,7 +36,12 @@ def build_dashboard(deals: list[dict], activities: list[dict], today: date) -> d
 
     def stage_figures(stage: str) -> dict:
         at_stage = [d for d in open_deals if d["stage"] == stage]
-        return {"stage": stage, "count": len(at_stage), "value": sum(d["value"] for d in at_stage), "expected": _expected(at_stage)}
+        return {
+            "stage": stage,
+            "count": len(at_stage),
+            "value": sum(d["value"] for d in at_stage),
+            "expected": _expected(at_stage),
+        }
 
     def month_figures(month: str) -> dict:
         in_month = [d for d in won if _month(d["close_date"]) == month]
@@ -50,7 +55,11 @@ def build_dashboard(deals: list[dict], activities: list[dict], today: date) -> d
     week_end = today + timedelta(days=7)
 
     return {
-        "open": {"count": len(open_deals), "value": sum(d["value"] for d in open_deals), "expected": _expected(open_deals)},
+        "open": {
+            "count": len(open_deals),
+            "value": sum(d["value"] for d in open_deals),
+            "expected": _expected(open_deals),
+        },
         "by_stage": [stage_figures(stage) for stage in OPEN_STAGES],
         "won": {"count": len(won), "value": sum(d["value"] for d in won)},
         "win_rate": {
@@ -62,7 +71,9 @@ def build_dashboard(deals: list[dict], activities: list[dict], today: date) -> d
         "funnel": [funnel_step(stage) for stage in FUNNEL_STAGES],
         "follow_ups": {
             "overdue": sorted((a for a in to_do if a["follow_up_date"] < today), key=lambda a: a["follow_up_date"]),
-            "upcoming": sorted((a for a in to_do if today <= a["follow_up_date"] <= week_end), key=lambda a: a["follow_up_date"]),
+            "upcoming": sorted(
+                (a for a in to_do if today <= a["follow_up_date"] <= week_end), key=lambda a: a["follow_up_date"]
+            ),
         },
         "recent": sorted(activities, key=lambda a: (a["occurred_at"], a["id"]), reverse=True)[:10],
     }

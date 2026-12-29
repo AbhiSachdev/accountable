@@ -38,10 +38,20 @@ export default function OrganizationForm({ industries, initial, onSave, onCancel
     <form className={styles.form} onSubmit={submit} noValidate>
       <Field label="Name" error={error} wide>
         {(id, describedBy) => (
-          <input id={id} value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!error} aria-describedby={describedBy} autoFocus />
+          <input
+            id={id}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            aria-invalid={!!error}
+            aria-describedby={describedBy}
+          />
         )}
       </Field>
-      <Field label="Website">{(id) => <input id={id} value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="example.com" />}</Field>
+      <Field label="Website">
+        {(id) => (
+          <input id={id} value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="example.com" />
+        )}
+      </Field>
       <Field label="Industry">
         {(id) => (
           <>

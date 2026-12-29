@@ -10,7 +10,15 @@ import { LateTag, StageTag } from '../components/Tag'
 import DealForm from '../forms/DealForm'
 import { dealDelete } from '../lib/deleteMessages'
 import { date, money, todayIso } from '../lib/format'
-import { useAddDeal, useContacts, useDeal, useDeals, useDeleteDeal, useEditDeal, useOrganizations } from '../lib/queries'
+import {
+  useAddDeal,
+  useContacts,
+  useDeal,
+  useDeals,
+  useDeleteDeal,
+  useEditDeal,
+  useOrganizations,
+} from '../lib/queries'
 import { STAGES, expected, isLate, stageOf } from '../lib/stages'
 import type { DealRow } from '../lib/types'
 import { usePageTitle } from '../lib/usePageTitle'
@@ -50,8 +58,22 @@ function dealColumns(today: string): Column<DealRow>[] {
       cell: (d) => <StageTag stage={d.stage} />,
     },
     { id: 'value', header: 'Value', value: (d) => d.value, cell: (d) => money(d.value), align: 'right', search: false },
-    { id: 'probability', header: 'Probability', value: (d) => d.probability, cell: (d) => `${d.probability}%`, align: 'right', search: false },
-    { id: 'expected', header: 'Expected', value: expected, cell: (d) => money(expected(d)), align: 'right', search: false },
+    {
+      id: 'probability',
+      header: 'Probability',
+      value: (d) => d.probability,
+      cell: (d) => `${d.probability}%`,
+      align: 'right',
+      search: false,
+    },
+    {
+      id: 'expected',
+      header: 'Expected',
+      value: expected,
+      cell: (d) => money(expected(d)),
+      align: 'right',
+      search: false,
+    },
     {
       id: 'close_date',
       header: 'Close date',

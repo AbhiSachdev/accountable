@@ -62,7 +62,9 @@ export default function Dashboard() {
             overdue={data.follow_ups.overdue}
             upcoming={data.follow_ups.upcoming}
             today={today}
-            onTick={(entry) => edit.mutateAsync({ id: entry.id, done: true }).catch(() => show("Couldn't save the activity. Try again."))}
+            onTick={(entry) =>
+              edit.mutateAsync({ id: entry.id, done: true }).catch(() => show("Couldn't save the activity. Try again."))
+            }
           />
           <MoneyPanels open={data.open} by_stage={data.by_stage} won={data.won} win_rate={data.win_rate} />
           <WonCharts months={data.months} />
@@ -77,7 +79,12 @@ export default function Dashboard() {
             initial={{}}
             saving={addContact.isPending}
             onCancel={close}
-            onSave={(values) => addContact.mutate(values, { onSuccess: close, onError: () => show("Couldn't save the contact. Try again.") })}
+            onSave={(values) =>
+              addContact.mutate(values, {
+                onSuccess: close,
+                onError: () => show("Couldn't save the contact. Try again."),
+              })
+            }
           />
         )}
       </FormDialog>
@@ -90,7 +97,9 @@ export default function Dashboard() {
             initial={{}}
             saving={addDeal.isPending}
             onCancel={close}
-            onSave={(values) => addDeal.mutate(values, { onSuccess: close, onError: () => show("Couldn't save the deal. Try again.") })}
+            onSave={(values) =>
+              addDeal.mutate(values, { onSuccess: close, onError: () => show("Couldn't save the deal. Try again.") })
+            }
           />
         )}
       </FormDialog>

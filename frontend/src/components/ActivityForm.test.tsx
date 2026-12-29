@@ -54,6 +54,15 @@ describe('ActivityForm', () => {
 })
 
 describe('ActivityForm keeps the exact time', () => {
+  it('sends the time picked in When', async () => {
+    const onSave = setup()
+    await userEvent.type(screen.getByLabelText('Description'), 'Called last week')
+    await userEvent.clear(screen.getByLabelText('When'))
+    await userEvent.type(screen.getByLabelText('When'), '2026-11-19T14:15')
+    await userEvent.click(screen.getByRole('button', { name: 'Log activity' }))
+    expect(onSave.mock.calls[0][0].occurred_at).toBe('2026-11-19T14:15')
+  })
+
   it('sends now to the second when When is left alone', async () => {
     const onSave = vi.fn()
     vi.setSystemTime(new Date(2026, 10, 23, 10, 30, 15))
@@ -75,12 +84,26 @@ describe('ActivityForm keeps the exact time', () => {
 
   it('keeps an edited activity’s seconds when only the text changes', async () => {
     const onSave = vi.fn()
-    const initial = { id: 1, type: 'call' as const, description: 'Old', occurred_at: '2026-11-20T09:15:42', follow_up_date: null, done: false, contact: null, deal: null }
+    const initial = {
+      id: 1,
+      type: 'call' as const,
+      description: 'Old',
+      occurred_at: '2026-11-20T09:15:42',
+      follow_up_date: null,
+      done: false,
+      contact: null,
+      deal: null,
+    }
     render(<ActivityForm initial={initial} submitLabel="Save" onSave={onSave} />)
     expect(screen.getByLabelText('When')).toHaveValue('2026-11-20T09:15')
     await userEvent.clear(screen.getByLabelText('Description'))
     await userEvent.type(screen.getByLabelText('Description'), 'New')
     await userEvent.click(screen.getByRole('button', { name: 'Save' }))
-    expect(onSave).toHaveBeenCalledWith({ type: 'call', description: 'New', occurred_at: '2026-11-20T09:15:42', follow_up_date: null })
+    expect(onSave).toHaveBeenCalledWith({
+      type: 'call',
+      description: 'New',
+      occurred_at: '2026-11-20T09:15:42',
+      follow_up_date: null,
+    })
   })
 })

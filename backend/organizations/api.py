@@ -3,7 +3,7 @@ from pydantic import BaseModel
 
 from backend.activities import queries as activity_queries
 from backend.db import Conn
-from backend.fields import RequiredText
+from backend.fields import UNSET, RequiredText
 from backend.organizations import queries
 
 router = APIRouter(prefix="/organizations", tags=["organizations"])
@@ -17,10 +17,10 @@ class OrganizationIn(BaseModel):
 
 
 class OrganizationPatch(BaseModel):
-    name: RequiredText = None
-    website: str = None
-    industry: str = None
-    notes: str = None
+    name: RequiredText = UNSET
+    website: str = UNSET
+    industry: str = UNSET
+    notes: str = UNSET
 
 
 @router.get("")

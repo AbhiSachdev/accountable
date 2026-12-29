@@ -3,7 +3,13 @@ import { boardFigures, moveCard, toColumns } from './board'
 import type { DealRow, Stage } from './types'
 
 let nextId = 1
-function deal(stage: Stage, value: number, probability: number, position: number, extra: Partial<DealRow> = {}): DealRow {
+function deal(
+  stage: Stage,
+  value: number,
+  probability: number,
+  position: number,
+  extra: Partial<DealRow> = {},
+): DealRow {
   return {
     id: nextId++,
     name: `Deal ${nextId}`,

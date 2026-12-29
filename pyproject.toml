@@ -13,6 +13,9 @@ dependencies = [
 dev = [
     "httpx2>=2.18.1",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
 ]
 
 [build-system]
@@ -25,3 +28,21 @@ module-root = ""
 
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]
+
+[tool.coverage.run]
+source = ["backend"]
+omit = ["backend/tests/*"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+extend-select = ["C901"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15

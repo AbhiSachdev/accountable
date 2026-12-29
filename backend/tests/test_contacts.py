@@ -1,3 +1,6 @@
+import pytest
+
+
 def test_new_contact_starts_as_lead(make):
     assert make.contact()["status"] == "lead"
 
@@ -55,3 +58,11 @@ def test_edit_can_clear_the_organization(client, make):
     reply = client.patch(f"/api/contacts/{contact['id']}", json={"organization_id": None, "status": "qualified"})
     assert reply.json()["organization_id"] is None
     assert reply.json()["status"] == "qualified"
+
+
+@pytest.mark.parametrize("field", ["name", "email", "phone", "job_title", "status"])
+def test_edit_refuses_null(client, make, field):
+    contact = make.contact()
+    reply = client.patch(f"/api/contacts/{contact['id']}", json={field: None})
+    assert reply.status_code == 422
+    assert reply.json()["detail"].startswith(f"{field}:")

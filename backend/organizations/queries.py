@@ -1,6 +1,6 @@
-from sqlalchemy import Connection, delete, func, insert, select, update
+from sqlalchemy import Connection, delete, func, select, update
 
-from backend.db import fetch_row
+from backend.db import fetch_row, insert_row
 from backend.deals.rules import OPEN_STAGES
 from backend.errors import NotAllowed
 from backend.tables import contacts, deals, organizations
@@ -15,7 +15,10 @@ def list_organizations(conn: Connection) -> list[dict]:
     is_open = deals.c.stage.in_(OPEN_STAGES)
     query = select(
         organizations,
-        select(func.count()).where(contacts.c.organization_id == organizations.c.id).scalar_subquery().label("contact_count"),
+        select(func.count())
+        .where(contacts.c.organization_id == organizations.c.id)
+        .scalar_subquery()
+        .label("contact_count"),
         select(func.count()).where(is_mine, is_open).scalar_subquery().label("open_deal_count"),
         select(func.coalesce(func.sum(deals.c.value), 0)).where(is_mine, is_open).scalar_subquery().label("open_value"),
     ).order_by(organizations.c.name)
@@ -44,7 +47,7 @@ def get_organization(conn: Connection, org_id: int) -> dict:
 
 
 def create_organization(conn: Connection, fields: dict) -> dict:
-    org_id = conn.execute(insert(organizations).values(**fields)).inserted_primary_key[0]
+    org_id = insert_row(conn, organizations, fields)
     return fetch_row(conn, organizations, org_id, "Organization")
 
 

@@ -14,7 +14,7 @@ import {
   type UniqueIdentifier,
 } from '@dnd-kit/core'
 import { useQueryClient } from '@tanstack/react-query'
-import { useMemo, useRef, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import FormDialog from '../components/FormDialog'
 import { useMessage } from '../components/Messages'
 import DealForm from '../forms/DealForm'
@@ -62,10 +62,15 @@ export default function Pipeline() {
   const byId = useMemo(() => new Map(deals.map((d) => [d.id, d])), [deals])
   const shown = dragged ? dragged.ids : idsOf(columns)
   const shownRef = useRef(shown)
-  shownRef.current = shown
+  useLayoutEffect(() => {
+    shownRef.current = shown
+  })
 
   // Up and down move within the column. Left and right move to the same place in the next column.
-  const coordinateGetter: KeyboardCoordinateGetter = (event, { active, context: { collisionRect, droppableRects } }) => {
+  const coordinateGetter: KeyboardCoordinateGetter = (
+    event,
+    { active, context: { collisionRect, droppableRects } },
+  ) => {
     if (!collisionRect || !event.code.startsWith('Arrow')) return undefined
     event.preventDefault()
     const ids = shownRef.current
@@ -134,7 +139,8 @@ export default function Pipeline() {
     const id = active.id as number
     const stage = stageHolding(id, ids)!
     let index = ids[stage].indexOf(id)
-    if (over && over.id !== id && !isStage(over.id) && stageHolding(over.id, ids) === stage) index = ids[stage].indexOf(over.id as number)
+    if (over && over.id !== id && !isStage(over.id) && stageHolding(over.id, ids) === stage)
+      index = ids[stage].indexOf(over.id as number)
     const deal = byId.get(id)!
     if (stage !== deal.stage || index !== columns[stage].findIndex((d) => d.id === id)) drop(id, stage, index)
   }
@@ -143,7 +149,8 @@ export default function Pipeline() {
   const column = (id: UniqueIdentifier) => stageOf(stageHolding(id, shownRef.current)!).label
   const accessibility = {
     screenReaderInstructions: {
-      draggable: 'To move a deal, press Space. Up and down arrows move it within a column, left and right arrows move it to the next column. Press Space to drop it, or Escape to cancel.',
+      draggable:
+        'To move a deal, press Space. Up and down arrows move it within a column, left and right arrows move it to the next column. Press Space to drop it, or Escape to cancel.',
     },
     announcements: {
       onDragStart: ({ active }: { active: { id: UniqueIdentifier } }) => `Picked up ${name(active.id)}.`,
@@ -151,10 +158,12 @@ export default function Pipeline() {
         !over || over.id === active.id
           ? `${name(active.id)} is in ${column(active.id)}.`
           : isStage(over.id)
-          ? `${name(active.id)} is over ${stageOf(over.id).label}.`
-          : `${name(active.id)} is over ${name(over.id)} in ${column(over.id)}.`,
-      onDragEnd: ({ active }: { active: { id: UniqueIdentifier } }) => `Dropped ${name(active.id)} in ${column(active.id)}.`,
-      onDragCancel: ({ active }: { active: { id: UniqueIdentifier } }) => `Stopped moving ${name(active.id)}. It is back where it was.`,
+            ? `${name(active.id)} is over ${stageOf(over.id).label}.`
+            : `${name(active.id)} is over ${name(over.id)} in ${column(over.id)}.`,
+      onDragEnd: ({ active }: { active: { id: UniqueIdentifier } }) =>
+        `Dropped ${name(active.id)} in ${column(active.id)}.`,
+      onDragCancel: ({ active }: { active: { id: UniqueIdentifier } }) =>
+        `Stopped moving ${name(active.id)}. It is back where it was.`,
     },
   }
 
@@ -195,7 +204,9 @@ export default function Pipeline() {
               {active && (
                 <div className={`${styles.card} ${styles.lifted} ${isOpen(active.stage) ? '' : styles.small}`}>
                   <CardBody deal={active} today={today} />
-                  {dragged.keyboard && <p className={styles.hint}>Picked up. Use the arrow keys to move it, then Space to drop it.</p>}
+                  {dragged.keyboard && (
+                    <p className={styles.hint}>Picked up. Use the arrow keys to move it, then Space to drop it.</p>
+                  )}
                 </div>
               )}
             </DragOverlay>
@@ -212,7 +223,10 @@ export default function Pipeline() {
             saving={add.isPending}
             onCancel={() => setAdding(null)}
             onSave={(values) =>
-              add.mutate(values, { onSuccess: () => setAdding(null), onError: () => show("Couldn't save the deal. Try again.") })
+              add.mutate(values, {
+                onSuccess: () => setAdding(null),
+                onError: () => show("Couldn't save the deal. Try again."),
+              })
             }
           />
         )}

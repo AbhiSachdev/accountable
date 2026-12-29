@@ -1,6 +1,6 @@
-from sqlalchemy import Connection, delete, func, insert, select, update
+from sqlalchemy import Connection, delete, func, select, update
 
-from backend.db import fetch_row
+from backend.db import fetch_row, insert_row
 from backend.tables import activities, contacts, deals, organizations
 
 
@@ -22,7 +22,11 @@ def get_contact(conn: Connection, contact_id: int) -> dict:
     contact = fetch_row(conn, contacts, contact_id, "Contact")
     org_id = contact["organization_id"]
     contact["organization"] = (
-        dict(conn.execute(select(organizations.c.id, organizations.c.name).where(organizations.c.id == org_id)).mappings().one())
+        dict(
+            conn.execute(select(organizations.c.id, organizations.c.name).where(organizations.c.id == org_id))
+            .mappings()
+            .one()
+        )
         if org_id is not None
         else None
     )
@@ -42,7 +46,7 @@ def get_contact(conn: Connection, contact_id: int) -> dict:
 
 def create_contact(conn: Connection, fields: dict) -> dict:
     _check_organization(conn, fields)
-    contact_id = conn.execute(insert(contacts).values(**fields)).inserted_primary_key[0]
+    contact_id = insert_row(conn, contacts, fields)
     return fetch_row(conn, contacts, contact_id, "Contact")
 
 
@@ -60,4 +64,6 @@ def delete_contact(conn: Connection, contact_id: int) -> None:
 
 
 def make_customer(conn: Connection, contact_id: int) -> None:
-    conn.execute(update(contacts).where(contacts.c.id == contact_id, contacts.c.status != "customer").values(status="customer"))
+    conn.execute(
+        update(contacts).where(contacts.c.id == contact_id, contacts.c.status != "customer").values(status="customer")
+    )

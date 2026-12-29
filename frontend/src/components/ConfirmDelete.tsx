@@ -17,8 +17,12 @@ export default function ConfirmDelete({ what, message, onConfirm, onClose, busy 
       <AlertDialog.Portal>
         <AlertDialog.Overlay className={styles.overlay} />
         <AlertDialog.Content className={styles.dialog}>
-          <AlertDialog.Title className={styles.title}>{refused ? `This ${what} can't be deleted` : `Delete ${what}`}</AlertDialog.Title>
-          <AlertDialog.Description className={styles.text}>{message?.text ?? 'Checking what goes with it…'}</AlertDialog.Description>
+          <AlertDialog.Title className={styles.title}>
+            {refused ? `This ${what} can't be deleted` : `Delete ${what}`}
+          </AlertDialog.Title>
+          <AlertDialog.Description className={styles.text}>
+            {message?.text ?? 'Checking what goes with it…'}
+          </AlertDialog.Description>
           <div className={styles.actions}>
             {refused ? (
               <AlertDialog.Cancel className="button">Close</AlertDialog.Cancel>

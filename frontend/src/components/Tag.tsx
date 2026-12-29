@@ -42,8 +42,27 @@ export function LateTag({ className }: { className?: string }) {
 
 export function FollowUpTag({ due, done, today }: { due: string; done: boolean; today: string }) {
   const text = due === today ? 'Due today' : `Follow up ${date(due)}`
-  if (done) return <Tag tint="var(--lost-tint)" ink="var(--lost-ink)">{text}</Tag>
-  if (due < today) return <Tag tint="var(--raspberry-tint)" ink="var(--raspberry-ink)">{text}</Tag>
-  if (due === today) return <Tag tint="var(--sea-tint)" ink="var(--sea-ink)">{text}</Tag>
-  return <Tag tint="var(--page)" ink="var(--midnight)">{text}</Tag>
+  if (done)
+    return (
+      <Tag tint="var(--lost-tint)" ink="var(--lost-ink)">
+        {text}
+      </Tag>
+    )
+  if (due < today)
+    return (
+      <Tag tint="var(--raspberry-tint)" ink="var(--raspberry-ink)">
+        {text}
+      </Tag>
+    )
+  if (due === today)
+    return (
+      <Tag tint="var(--sea-tint)" ink="var(--sea-ink)">
+        {text}
+      </Tag>
+    )
+  return (
+    <Tag tint="var(--page)" ink="var(--midnight)">
+      {text}
+    </Tag>
+  )
 }

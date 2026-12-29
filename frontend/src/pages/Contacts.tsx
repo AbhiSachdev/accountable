@@ -9,7 +9,14 @@ import PageHeader from '../components/PageHeader'
 import { StatusTag } from '../components/Tag'
 import ContactForm from '../forms/ContactForm'
 import { contactDelete } from '../lib/deleteMessages'
-import { useAddContact, useContact, useContacts, useDeleteContact, useEditContact, useOrganizations } from '../lib/queries'
+import {
+  useAddContact,
+  useContact,
+  useContacts,
+  useDeleteContact,
+  useEditContact,
+  useOrganizations,
+} from '../lib/queries'
 import { STATUSES, statusOf } from '../lib/stages'
 import type { ContactRow, Status } from '../lib/types'
 import { usePageTitle } from '../lib/usePageTitle'
@@ -90,7 +97,8 @@ export default function Contacts() {
           aria-pressed={status === s.key}
           onClick={() => setStatus(s.key)}
         >
-          {s.label} <span className={styles.count}>{s.key ? data.filter((c) => c.status === s.key).length : data.length}</span>
+          {s.label}{' '}
+          <span className={styles.count}>{s.key ? data.filter((c) => c.status === s.key).length : data.length}</span>
         </button>
       ))}
     </div>

@@ -2,7 +2,7 @@ from datetime import datetime
 
 from sqlalchemy import Connection, delete, insert, or_, select, update
 
-from backend.db import fetch_row
+from backend.db import fetch_row, insert_row
 from backend.errors import NotAllowed
 from backend.tables import activities, contacts, deals, organizations
 
@@ -61,7 +61,7 @@ def create_activity(conn: Connection, fields: dict) -> dict:
         fetch_row(conn, contacts, fields["contact_id"], "Contact")
     else:
         fetch_row(conn, deals, fields["deal_id"], "Deal")
-    activity_id = conn.execute(insert(activities).values(**fields)).inserted_primary_key[0]
+    activity_id = insert_row(conn, activities, fields)
     return _item(conn, activity_id)
 
 

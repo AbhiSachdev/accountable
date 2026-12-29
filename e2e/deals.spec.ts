@@ -28,7 +28,9 @@ test('add, search, sort, edit and delete a deal, with its activity count', async
   await expect(row(page, name)).toContainText('50%')
 
   await page.getByRole('searchbox', { name: 'Search deals' }).fill('atlas freight')
-  const atlas = (await api.get<{ organization_name: string }[]>('/deals')).filter((d) => d.organization_name === 'Atlas Freight')
+  const atlas = (await api.get<{ organization_name: string }[]>('/deals')).filter(
+    (d) => d.organization_name === 'Atlas Freight',
+  )
   await expect(bodyRows(page)).toHaveCount(atlas.length)
   await page.getByRole('searchbox', { name: 'Search deals' }).fill('')
 
@@ -47,7 +49,12 @@ test('add, search, sort, edit and delete a deal, with its activity count', async
   await expect(row(page, name)).toContainText('$15,000')
 
   const deal = (await api.get<{ id: number; name: string }[]>('/deals')).find((d) => d.name === name)!
-  await api.post('/activities', { type: 'note', deal_id: deal.id, description: 'A note', occurred_at: '2026-01-01T10:00:00' })
+  await api.post('/activities', {
+    type: 'note',
+    deal_id: deal.id,
+    description: 'A note',
+    occurred_at: '2026-01-01T10:00:00',
+  })
   await page.getByRole('button', { name: `Delete ${name}` }).click()
   const confirm = page.getByRole('alertdialog')
   await expect(confirm).toContainText(`Delete ${name}? This also deletes 2 activities.`)
@@ -59,16 +66,27 @@ test('add, search, sort, edit and delete a deal, with its activity count', async
 test('a late deal shows the Late tag in the table', async ({ page, api }) => {
   const today = todayIso()
   const deals = await api.get<{ name: string; stage: string; close_date: string }[]>('/deals')
-  const late = deals.filter((d) => ['new', 'qualified', 'proposal', 'negotiation'].includes(d.stage) && d.close_date < today)
+  const late = deals.filter(
+    (d) => ['new', 'qualified', 'proposal', 'negotiation'].includes(d.stage) && d.close_date < today,
+  )
   expect(late.length).toBeGreaterThan(0)
   await page.goto('/deals')
   for (const deal of late) await expect(row(page, deal.name).getByText('Late', { exact: true })).toBeVisible()
   await expect(page.locator('tbody').getByText('Late', { exact: true })).toHaveCount(late.length)
 })
 
-test('changing the stage in the form updates the probability, and the deal tops its new column', async ({ page, api }) => {
+test('changing the stage in the form updates the probability, and the deal tops its new column', async ({
+  page,
+  api,
+}) => {
   const name = unique('Stage change deal')
-  const deal = await api.post('/deals', { name, organization_id: 1, stage: 'new', value: 7000, close_date: '2030-01-01' })
+  const deal = await api.post('/deals', {
+    name,
+    organization_id: 1,
+    stage: 'new',
+    value: 7000,
+    close_date: '2030-01-01',
+  })
   await page.goto('/deals')
   await page.getByRole('button', { name: `Edit ${name}` }).click()
   const edit = page.getByRole('dialog', { name: 'Edit deal' })
@@ -77,12 +95,23 @@ test('changing the stage in the form updates the probability, and the deal tops 
   await edit.getByRole('button', { name: 'Save' }).click()
   await expect(row(page, name)).toContainText('Negotiation')
   await expect(row(page, name)).toContainText('75%')
-  const negotiation = (await api.get<{ id: number; stage: string; position: number }[]>('/deals')).filter((d) => d.stage === 'negotiation')
+  const negotiation = (await api.get<{ id: number; stage: string; position: number }[]>('/deals')).filter(
+    (d) => d.stage === 'negotiation',
+  )
   expect(negotiation.find((d) => d.position === 0)?.id).toBe(deal.id)
 })
 
-test('its page shows the six stages with its own marked, and deleting it there goes back to Deals', async ({ page, api }) => {
-  const deal = await api.post('/deals', { name: unique('Page deal'), organization_id: 1, stage: 'proposal', value: 2000, close_date: '2030-01-01' })
+test('its page shows the six stages with its own marked, and deleting it there goes back to Deals', async ({
+  page,
+  api,
+}) => {
+  const deal = await api.post('/deals', {
+    name: unique('Page deal'),
+    organization_id: 1,
+    stage: 'proposal',
+    value: 2000,
+    close_date: '2030-01-01',
+  })
   await page.goto(`/deals/${deal.id}`)
   const stages = page.getByRole('list', { name: 'Stages' }).getByRole('listitem')
   await expect(stages).toHaveText(['New', 'Qualified', 'Proposal', 'Negotiation', 'Won', 'Lost'])

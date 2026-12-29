@@ -9,7 +9,13 @@ import PageHeader from '../components/PageHeader'
 import OrganizationForm, { industriesOf } from '../forms/OrganizationForm'
 import { organizationDelete } from '../lib/deleteMessages'
 import { money, websiteUrl } from '../lib/format'
-import { useAddOrganization, useDeleteOrganization, useEditOrganization, useOrganization, useOrganizations } from '../lib/queries'
+import {
+  useAddOrganization,
+  useDeleteOrganization,
+  useEditOrganization,
+  useOrganization,
+  useOrganizations,
+} from '../lib/queries'
 import type { OrganizationRow } from '../lib/types'
 import { usePageTitle } from '../lib/usePageTitle'
 
@@ -31,7 +37,14 @@ const columns: Column<OrganizationRow>[] = [
   },
   { id: 'contacts', header: 'Contacts', value: (o) => o.contact_count, align: 'right', search: false },
   { id: 'open_deals', header: 'Open deals', value: (o) => o.open_deal_count, align: 'right', search: false },
-  { id: 'open_value', header: 'Open value', value: (o) => o.open_value, cell: (o) => money(o.open_value), align: 'right', search: false },
+  {
+    id: 'open_value',
+    header: 'Open value',
+    value: (o) => o.open_value,
+    cell: (o) => money(o.open_value),
+    align: 'right',
+    search: false,
+  },
 ]
 
 export default function Organizations() {
@@ -77,7 +90,11 @@ export default function Organizations() {
           addLabel="Add organization"
         />
       )}
-      <FormDialog title={editing === 'new' ? 'Add organization' : 'Edit organization'} open={editing !== null} onClose={close}>
+      <FormDialog
+        title={editing === 'new' ? 'Add organization' : 'Edit organization'}
+        open={editing !== null}
+        onClose={close}
+      >
         {editing && (
           <OrganizationForm
             industries={industries}

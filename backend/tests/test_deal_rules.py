@@ -1,6 +1,6 @@
 from datetime import date
 
-from backend.deals.rules import new_order, stage_change
+from backend.deals.rules import new_deal, new_order, stage_change
 
 TODAY = date(2026, 11, 23)
 
@@ -48,14 +48,14 @@ def test_same_stage_changes_nothing_and_adds_no_entry():
 def test_entry_reads_moved_from_or_added_at():
     _, entry = stage_change(deal(), {"stage": "negotiation"}, TODAY)
     assert entry == "Moved from Proposal to Negotiation"
-    _, entry = stage_change(None, {"stage": "qualified", "close_date": TODAY}, TODAY)
+    _, entry = new_deal({"stage": "qualified", "close_date": TODAY}, TODAY)
     assert entry == "Added at Qualified"
 
 
 def test_new_deal_gets_usual_probability_unless_sent():
-    updates, _ = stage_change(None, {"stage": "qualified", "close_date": TODAY}, TODAY)
+    updates, _ = new_deal({"stage": "qualified", "close_date": TODAY}, TODAY)
     assert updates["probability"] == 25
-    updates, _ = stage_change(None, {"stage": "qualified", "close_date": TODAY, "probability": 40}, TODAY)
+    updates, _ = new_deal({"stage": "qualified", "close_date": TODAY, "probability": 40}, TODAY)
     assert updates["probability"] == 40
 
 

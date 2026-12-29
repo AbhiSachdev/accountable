@@ -45,7 +45,8 @@ export default function OrganizationPage() {
   const [dialog, setDialog] = useState<Dialog>(null)
   usePageTitle(data?.name ?? 'Organization')
 
-  if ((error as ApiError | null)?.status === 404) return <NotFound what="organization" back="/organizations" backLabel="organizations" />
+  if ((error as ApiError | null)?.status === 404)
+    return <NotFound what="organization" back="/organizations" backLabel="organizations" />
   if (!data) return null
 
   const close = () => setDialog(null)
@@ -55,7 +56,11 @@ export default function OrganizationPage() {
 
   return (
     <>
-      <PageHeader title={data.name} line={data.industry} actions={<EditDelete onEdit={() => setDialog('edit')} onDelete={() => setDialog('delete')} />} />
+      <PageHeader
+        title={data.name}
+        line={data.industry}
+        actions={<EditDelete onEdit={() => setDialog('edit')} onDelete={() => setDialog('delete')} />}
+      />
       <div className={styles.grid}>
         <div className={styles.side}>
           <section className="panel" aria-label="Details">
@@ -117,7 +122,9 @@ export default function OrganizationPage() {
                   </Link>
                   <StageTag stage={d.stage} />
                   <span className="mono">{money(d.value)}</span>
-                  <span className={isLate(d, today) ? `${styles.itemMeta} ${styles.late}` : styles.itemMeta}>{date(d.close_date)}</span>
+                  <span className={isLate(d, today) ? `${styles.itemMeta} ${styles.late}` : styles.itemMeta}>
+                    {date(d.close_date)}
+                  </span>
                   {isLate(d, today) && <LateTag />}
                 </li>
               ))}

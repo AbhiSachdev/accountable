@@ -71,7 +71,10 @@ def test_main_contacts_of_won_deals_are_customers():
 def test_stage_entries_end_at_each_deal_current_stage():
     data = sample()
     for deal in data["deals"]:
-        entries = sorted((a for a in data["activities"] if a["type"] == "stage" and a["deal_id"] == deal["id"]), key=lambda a: a["occurred_at"])
+        entries = sorted(
+            (a for a in data["activities"] if a["type"] == "stage" and a["deal_id"] == deal["id"]),
+            key=lambda a: a["occurred_at"],
+        )
         assert entries, deal["name"]
         assert entries[0]["description"].startswith("Added at ")
         assert entries[-1]["description"].endswith(LABELS[deal["stage"]]), deal["name"]

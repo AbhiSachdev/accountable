@@ -26,8 +26,9 @@ def db_file(tmp_path):
 @pytest.fixture
 def client(db_file):
     """An app on its own database, emptied of the sample data it loads on start."""
-    with TestClient(create_app(db_file)) as c:
-        with c.app.state.engine.begin() as conn:
+    app = create_app(db_file)
+    with TestClient(app) as c:
+        with app.state.engine.begin() as conn:
             for table in reversed(metadata.sorted_tables):
                 conn.execute(delete(table))
         yield c

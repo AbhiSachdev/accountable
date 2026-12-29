@@ -60,7 +60,8 @@ function SortIcon({ direction }: { direction: false | 'asc' | 'desc' }) {
 }
 
 export default function DataTable<T extends { id: number }>(props: Props<T>) {
-  const { label, rows, columns, rowName, rowHref, onOpen, onEdit, onDelete, onAdd, emptyText, addLabel, filters } = props
+  const { label, rows, columns, rowName, rowHref, onOpen, onEdit, onDelete, onAdd, emptyText, addLabel, filters } =
+    props
   const [search, setSearch] = useState('')
   const [sorting, setSorting] = useState<SortingState>([])
 
@@ -120,61 +121,71 @@ export default function DataTable<T extends { id: number }>(props: Props<T>) {
       </div>
       <div className={styles.scroll}>
         <table className={styles.table} aria-label={label}>
-        <thead>
-          {table.getHeaderGroups().map((group) => (
-            <tr key={group.id}>
-              {group.headers.map((header) => {
-                const column = byId.get(header.column.id)!
-                const direction = header.column.getIsSorted()
-                return (
-                  <th
-                    key={header.id}
-                    className={column.align === 'right' ? styles.right : undefined}
-                    aria-sort={direction === 'asc' ? 'ascending' : direction === 'desc' ? 'descending' : undefined}
-                  >
-                    <button type="button" className={styles.sort} onClick={header.column.getToggleSortingHandler()}>
-                      {column.header}
-                      <SortIcon direction={direction} />
-                    </button>
-                  </th>
-                )
-              })}
-              <th className={styles.actionsHead}>
-                <span className="visually-hidden">Actions</span>
-              </th>
-            </tr>
-          ))}
-        </thead>
-        <tbody>
-          {shown.map((row) => {
-            const item = row.original
-            return (
-              <tr key={row.id} className={styles.row} onClick={() => onOpen(item)}>
-                {columns.map((column, i) => (
-                  <td key={column.id} className={column.align === 'right' ? `${styles.right} mono` : undefined}>
-                    {i === 0 && rowHref ? (
-                      <Link to={rowHref(item)} className={styles.name} onClick={(event) => event.stopPropagation()}>
-                        {column.cell ? column.cell(item) : column.value(item)}
-                      </Link>
-                    ) : column.cell ? (
-                      column.cell(item)
-                    ) : (
-                      column.value(item)
-                    )}
-                  </td>
-                ))}
-                <td className={styles.actions} onClick={(event) => event.stopPropagation()}>
-                  <button type="button" className="icon-button" aria-label={`Edit ${rowName(item)}`} onClick={() => onEdit(item)}>
-                    <Pencil size={16} aria-hidden="true" />
-                  </button>
-                  <button type="button" className="icon-button" aria-label={`Delete ${rowName(item)}`} onClick={() => onDelete(item)}>
-                    <Trash2 size={16} aria-hidden="true" />
-                  </button>
-                </td>
+          <thead>
+            {table.getHeaderGroups().map((group) => (
+              <tr key={group.id}>
+                {group.headers.map((header) => {
+                  const column = byId.get(header.column.id)!
+                  const direction = header.column.getIsSorted()
+                  return (
+                    <th
+                      key={header.id}
+                      className={column.align === 'right' ? styles.right : undefined}
+                      aria-sort={direction === 'asc' ? 'ascending' : direction === 'desc' ? 'descending' : undefined}
+                    >
+                      <button type="button" className={styles.sort} onClick={header.column.getToggleSortingHandler()}>
+                        {column.header}
+                        <SortIcon direction={direction} />
+                      </button>
+                    </th>
+                  )
+                })}
+                <th className={styles.actionsHead}>
+                  <span className="visually-hidden">Actions</span>
+                </th>
               </tr>
-            )
-          })}
-        </tbody>
+            ))}
+          </thead>
+          <tbody>
+            {shown.map((row) => {
+              const item = row.original
+              return (
+                <tr key={row.id} className={styles.row} onClick={() => onOpen(item)}>
+                  {columns.map((column, i) => (
+                    <td key={column.id} className={column.align === 'right' ? `${styles.right} mono` : undefined}>
+                      {i === 0 && rowHref ? (
+                        <Link to={rowHref(item)} className={styles.name} onClick={(event) => event.stopPropagation()}>
+                          {column.cell ? column.cell(item) : column.value(item)}
+                        </Link>
+                      ) : column.cell ? (
+                        column.cell(item)
+                      ) : (
+                        column.value(item)
+                      )}
+                    </td>
+                  ))}
+                  <td className={styles.actions} onClick={(event) => event.stopPropagation()}>
+                    <button
+                      type="button"
+                      className="icon-button"
+                      aria-label={`Edit ${rowName(item)}`}
+                      onClick={() => onEdit(item)}
+                    >
+                      <Pencil size={16} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-button"
+                      aria-label={`Delete ${rowName(item)}`}
+                      onClick={() => onDelete(item)}
+                    >
+                      <Trash2 size={16} aria-hidden="true" />
+                    </button>
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
         </table>
       </div>
       {shown.length === 0 && <p className={styles.noMatch}>Nothing matches “{search}”.</p>}
