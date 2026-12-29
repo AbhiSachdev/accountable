@@ -91,7 +91,7 @@ export default function WonCharts({ months }: { months: Month[] }) {
             ticks={ticks}
             domain={[0, ticks?.[3] ?? 'auto']}
           />
-          <Tooltip content={RevenueTip} cursor={{ stroke: 'var(--mist)' }} />
+          <Tooltip content={RevenueTip} cursor={{ stroke: 'var(--outline)' }} />
           <Area
             type="linear"
             dataKey="revenue"
@@ -112,7 +112,7 @@ export default function WonCharts({ months }: { months: Month[] }) {
                 value: moneyShort(peak.revenue),
                 position: 'top',
                 offset: 9,
-                fill: 'var(--midnight)',
+                fill: 'var(--ink)',
                 fontSize: 11,
                 fontFamily: 'var(--font-mono)',
                 fontWeight: 600,

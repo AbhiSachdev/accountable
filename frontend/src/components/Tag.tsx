@@ -61,7 +61,7 @@ export function FollowUpTag({ due, done, today }: { due: string; done: boolean; 
       </Tag>
     )
   return (
-    <Tag tint="var(--page)" ink="var(--midnight)">
+    <Tag tint="var(--page)" ink="var(--ink)">
       {text}
     </Tag>
   )

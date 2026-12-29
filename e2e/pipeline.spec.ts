@@ -1,6 +1,6 @@
 import type { Page, Route } from '@playwright/test'
 import type { ContactPage, DealPage } from '../frontend/src/lib/types'
-import { expect, row, test, todayIso, unique } from './fixtures'
+import { chooseMode, expect, row, test, todayIso, unique } from './fixtures'
 
 const money = (n: number) => `$${n.toLocaleString('en-US')}`
 
@@ -281,6 +281,27 @@ test('a mouse drag with steps: 20 moves a card', async ({ page, api }) => {
   await expect(cards(page, 'Qualified').filter({ hasText: deal.name })).toBeVisible()
   await expect.poll(async () => (await api.get<DealPage>(`/deals/${deal.id}`)).stage).toBe('qualified')
 })
+
+for (const mode of ['light', 'dark'] as const)
+  test(`a card dragged by mouse has a Cerulean outline in ${mode} mode`, async ({ page, api }) => {
+    const deal = await api.post('/deals', {
+      name: unique('Outlined deal'),
+      organization_id: 1,
+      stage: 'new',
+      value: 4000,
+      close_date: '2030-01-01',
+    })
+    await chooseMode(page, mode)
+    await page.goto('/pipeline')
+    const from = (await card(page, deal.name).boundingBox())!
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(from.x + from.width, from.y + from.height, { steps: 20 })
+    await expect(page.locator('[data-testid="dragged-card"]:hover')).toHaveCSS(
+      'box-shadow',
+      /^rgb\(17, 138, 178\) 0px 0px 0px 2px/,
+    )
+  })
 
 test('clicking a card opens the deal’s page', async ({ page, api }) => {
   const deal = await api.post('/deals', {

@@ -157,7 +157,7 @@
 
 .tile:hover {
   box-shadow:
-    0 0 0 1px var(--mist),
+    0 0 0 1px var(--outline),
     var(--shadow-soft);
 }
 
@@ -251,8 +251,8 @@
 .tip {
   padding: var(--space-2) 10px;
   border-radius: var(--radius-control);
-  background: var(--midnight);
-  color: #ffffff;
+  background: var(--inverse);
+  color: var(--on-inverse);
   font-size: var(--text-xs);
   line-height: 1.5;
 }
@@ -280,7 +280,7 @@
 .stepCount {
   font-size: var(--text-xs);
   font-weight: 500;
-  opacity: 0.85;
+  opacity: var(--step-count-opacity);
 }
 
 .stepValue {

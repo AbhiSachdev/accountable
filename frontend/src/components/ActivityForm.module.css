@@ -20,8 +20,8 @@
 }
 
 .type:has(input:checked) {
-  background: var(--midnight);
-  color: #ffffff;
+  background: var(--inverse);
+  color: var(--on-inverse);
 }
 
 .type:has(input:focus-visible) {

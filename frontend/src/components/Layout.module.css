@@ -7,10 +7,13 @@
 .side {
   position: sticky;
   top: var(--space-4);
+  display: flex;
+  flex-direction: column;
   width: 232px;
   flex: none;
   align-self: flex-start;
   height: calc(100vh - 2 * var(--space-4));
+  min-height: min-content;
   background: var(--panel);
   border-radius: var(--radius-panel);
   padding: var(--space-6) 14px;
@@ -42,6 +45,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  margin-bottom: auto;
 }
 
 .nav a {

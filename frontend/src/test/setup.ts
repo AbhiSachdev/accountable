@@ -14,6 +14,8 @@ afterEach(() => {
   cleanup()
   server.resetHandlers()
   saves.length = 0
+  localStorage.clear()
+  delete document.documentElement.dataset.theme
   vi.useRealTimers()
 })
 

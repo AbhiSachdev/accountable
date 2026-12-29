@@ -6,8 +6,6 @@ import '@fontsource/instrument-serif/400.css'
 import '@fontsource/jetbrains-mono/400.css'
 import '@fontsource/jetbrains-mono/500.css'
 import '@fontsource/jetbrains-mono/600.css'
-import './styles/theme.css'
-import './styles/global.css'
 
 import * as Tooltip from '@radix-ui/react-tooltip'
 import { StrictMode } from 'react'

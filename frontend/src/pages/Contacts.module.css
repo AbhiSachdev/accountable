@@ -12,7 +12,7 @@
   border: 0;
   border-radius: 999px;
   background: var(--page);
-  color: var(--midnight);
+  color: var(--ink);
   font-weight: 500;
 }
 
@@ -21,12 +21,12 @@
 }
 
 .chip[aria-pressed='true'] {
-  background: var(--midnight);
-  color: #ffffff;
+  background: var(--inverse);
+  color: var(--on-inverse);
 }
 
 .count {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  opacity: 0.7;
+  opacity: var(--chip-count-opacity);
 }

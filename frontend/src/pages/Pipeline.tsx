@@ -202,7 +202,10 @@ export default function Pipeline() {
             </div>
             <DragOverlay>
               {active && (
-                <div className={`${styles.card} ${styles.lifted} ${isOpen(active.stage) ? '' : styles.small}`}>
+                <div
+                  data-testid="dragged-card"
+                  className={`${styles.card} ${styles.lifted} ${isOpen(active.stage) ? '' : styles.small}`}
+                >
                   <CardBody deal={active} today={today} />
                   {dragged.keyboard && (
                     <p className={styles.hint}>Picked up. Use the arrow keys to move it, then Space to drop it.</p>

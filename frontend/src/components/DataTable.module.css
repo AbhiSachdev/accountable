@@ -30,7 +30,7 @@
   min-width: 0;
   border: 0;
   background: transparent;
-  color: var(--midnight);
+  color: var(--ink);
   font-size: var(--text-body);
 }
 
@@ -92,7 +92,7 @@
 }
 
 .sort:hover {
-  color: var(--midnight);
+  color: var(--ink);
 }
 
 .idle {

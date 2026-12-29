@@ -3,6 +3,17 @@ import type { Ref } from '../frontend/src/lib/types'
 
 export const API = 'http://127.0.0.1:8100/api'
 
+export const SCREENS = [
+  '/',
+  '/organizations',
+  '/organizations/1',
+  '/contacts',
+  '/contacts/1',
+  '/deals',
+  '/deals/1',
+  '/pipeline',
+]
+
 type Fixtures = {
   consoleErrors: { allowed: RegExp[]; errors: string[] }
   allowConsoleError: (pattern: RegExp) => void
@@ -51,6 +62,11 @@ export const test = base.extend<Fixtures>({
 export async function openPage(page: Page, name: string) {
   await page.getByRole('navigation').getByRole('link', { name }).click()
   await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
+}
+
+// For every page opened after this, as if the switch had been left that way.
+export function chooseMode(page: Page, mode: 'light' | 'dark') {
+  return page.addInitScript((theme) => localStorage.setItem('theme', theme), mode)
 }
 
 export function unique(name: string): string {

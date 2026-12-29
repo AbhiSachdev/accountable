@@ -511,7 +511,7 @@ Two settings change the defaults: `ACCOUNTABLE_DB` is the database file (`data/a
 
 - **pytest**, in `backend/tests/`: the stage rules, deletes, timelines, follow-ups, every dashboard figure, start-up and the sample data. Each test has its own database and a chosen date.
 - **Vitest**, beside the code it tests: formats, the board's figures, the late check, the delete messages, and the main forms and components.
-- **Playwright**, in `e2e/`: what a salesperson does in each section, in the installed Google Chrome. Any error in the browser's console fails the test. One test checks that no screen requests anything from outside the computer. Another turns on dark mode, reloads the page and checks that it's still on.
+- **Playwright**, in `e2e/`: what a salesperson does in each section, in the installed Google Chrome. Any error in the browser's console fails the test. One test checks that no screen requests anything from outside the computer. Another turns on dark mode, reloads the page and checks that it's still on. The contrast tests turn on dark mode and measure all the text on every screen, and in the dialogs, messages and tooltips.
 
 The browser tests start the app themselves, with their own ports and database, so they never touch real data and can run while the app is open.
 

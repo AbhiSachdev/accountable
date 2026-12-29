@@ -1,5 +1,6 @@
 import { Briefcase, Building2, LayoutDashboard, SquareKanban, Users } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router'
+import DarkModeSwitch from './DarkModeSwitch'
 import styles from './Layout.module.css'
 
 const sections = [
@@ -30,6 +31,7 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
+        <DarkModeSwitch />
       </aside>
       <main className={styles.main}>
         <Outlet />

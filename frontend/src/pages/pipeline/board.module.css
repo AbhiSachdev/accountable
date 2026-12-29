@@ -20,7 +20,7 @@
 }
 
 .title {
-  color: #ffffff;
+  color: var(--white);
   font-size: var(--text-page);
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -33,7 +33,7 @@
 }
 
 .deckValue {
-  color: #ffffff;
+  color: var(--white);
   font: 600 22px var(--font-mono);
   letter-spacing: -0.02em;
 }
@@ -120,7 +120,7 @@
   height: 4px;
   margin-top: 10px;
   border-radius: 2px;
-  background: var(--midnight-tint);
+  background: var(--track);
 }
 
 .share i {
@@ -166,7 +166,7 @@
 }
 
 .card:hover {
-  box-shadow: 0 0 0 1px var(--mist);
+  box-shadow: 0 0 0 1px var(--outline);
 }
 
 .small {
@@ -177,7 +177,8 @@
   opacity: 0.35;
 }
 
-.lifted {
+/* Both classes, so it beats .card:hover: the mouse is over the card it's dragging. */
+.card.lifted {
   position: relative;
   box-shadow: var(--shadow-lifted);
   cursor: grabbing;
@@ -270,8 +271,8 @@
   left: 0;
   padding: 8px 12px;
   border-radius: var(--radius-control);
-  background: var(--midnight);
-  color: #ffffff;
+  background: var(--inverse);
+  color: var(--on-inverse);
   font-size: 12.5px;
 }
 

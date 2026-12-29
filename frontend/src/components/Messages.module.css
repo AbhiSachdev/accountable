@@ -19,16 +19,16 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
   border-radius: var(--radius-card);
-  background: var(--midnight);
-  color: #ffffff;
+  background: var(--inverse);
+  color: var(--on-inverse);
   box-shadow: var(--shadow-float);
 }
 
 .message :global(.icon-button) {
-  color: var(--mist);
+  color: var(--inverse-quiet);
 }
 
 .message :global(.icon-button:hover) {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: var(--inverse-hover);
+  color: var(--on-inverse);
 }

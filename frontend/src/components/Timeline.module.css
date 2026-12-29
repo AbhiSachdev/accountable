@@ -72,7 +72,7 @@
 .tooltip {
   padding: 6px 10px;
   border-radius: var(--radius-control);
-  background: var(--midnight);
-  color: #ffffff;
+  background: var(--inverse);
+  color: var(--on-inverse);
   font-size: var(--text-sm);
 }

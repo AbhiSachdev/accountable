@@ -1,4 +1,4 @@
-/* Every color, font, size, corner and space the app uses. Dark mode can give these new values later. */
+/* Every color, font, size, corner and space the app uses. Dark mode gives some of the colors new values, below. */
 :root {
   --sea: #06d6a0;
   --sea-tint: #daf9f1;
@@ -16,17 +16,31 @@
   --raspberry-tint: #fde3e9;
   --raspberry-ink: #b33553;
   --midnight: #073b4c;
-  --midnight-tint: #e1e8ea;
+  --won-tint: #e1e8ea;
   --lost: #8fa7ae;
   --lost-tint: #e6ebed;
   --lost-ink: #456c79;
   --mist: #cdd8db;
+  --white: #ffffff;
+  --danger: #b33553;
+  --ink: #073b4c;
   --muted: #456c79;
+  --placeholder: #757575;
   --page: #f0f4f5;
   --panel: #ffffff;
   --line: #e6ebed;
   --hover: #f5f8f9;
+  --outline: #cdd8db;
+  --track: #e1e8ea;
+  --overlay: rgba(10, 38, 51, 0.32);
   --tick-ring: #8fa7ae;
+  --on-cerulean: #ffffff;
+  --inverse: #073b4c;
+  --on-inverse: #ffffff;
+  --inverse-quiet: #cdd8db;
+  --inverse-hover: rgba(255, 255, 255, 0.12);
+  --chip-count-opacity: 0.7;
+  --step-count-opacity: 0.85;
 
   --font-sans: 'Instrument Sans', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
@@ -57,4 +71,39 @@
   --shadow-soft: 0 1px 2px rgba(7, 59, 76, 0.04);
   --shadow-lifted: 0 0 0 2px var(--cerulean), 0 12px 28px rgba(7, 59, 76, 0.16);
   --shadow-float: 0 16px 40px rgba(7, 59, 76, 0.18);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --sea-tint: #024b38;
+  --sea-ink: #5de4c1;
+  --marigold-tint: #594418;
+  --marigold-ink: #ffd786;
+  --coral-tint: #563125;
+  --coral-ink: #fab49f;
+  --cerulean-tint: #06303e;
+  --cerulean-ink: #64b3cd;
+  --raspberry-tint: #541927;
+  --raspberry-ink: #f587a1;
+  --won-tint: #073b4c;
+  --lost-tint: #2b3234;
+  --lost-ink: #8fa7ae;
+  --ink: #cdd8db;
+  --muted: #8fa7ae;
+  --placeholder: #8fa7ae;
+  --page: #04232e;
+  --panel: #000000;
+  --line: #2b3234;
+  --hover: #021217;
+  --outline: #456c79;
+  --track: #073b4c;
+  --overlay: rgba(7, 59, 76, 0.6);
+  --on-cerulean: #000000;
+  --inverse: #cdd8db;
+  --on-inverse: #073b4c;
+  --inverse-quiet: #073b4c;
+  --inverse-hover: rgba(7, 59, 76, 0.12);
+  --chip-count-opacity: 1;
+  --step-count-opacity: 1;
 }
