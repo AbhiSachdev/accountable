@@ -36,4 +36,4 @@ The checks are:
 
 lefthook runs the checks, without the tests, before each commit. `npm install` sets it up through the `prepare` script, because npm 12 blocks lefthook's own install script.
 
-GitHub Actions runs `npm run check` on every push to any branch, using the Google Chrome already on GitHub's Ubuntu runner. gitleaks runs first, so a leaked secret fails the run straight away. gitleaks scans every branch, so a secret on one branch fails the runs on all of them until that branch is deleted. When a run fails in the browser tests, it keeps the Playwright report.
+GitHub Actions runs `npm run check:quick` on every push to any branch, on GitHub's Ubuntu runner. It leaves out the end-to-end tests to keep each run short, so they only run on your computer, in `npm run check` and `npm test`. gitleaks runs first, so a leaked secret fails the run straight away. gitleaks scans every branch, so a secret on one branch fails the runs on all of them until that branch is deleted.
